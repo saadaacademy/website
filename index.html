@@ -93,11 +93,11 @@ dd{margin:0 0 1.1rem;font-weight:600;font-size:1.1rem}
 .card,.card:nth-child(n+4){grid-column:auto;aspect-ratio:4/3;position:relative;overflow:hidden;border-radius:12px;cursor:pointer;background:#0a3358;box-shadow:0 8px 22px rgba(10,51,88,.12)}
 .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
 .card:hover img,.card:focus-within img,.card.open img{transform:scale(1.04)}
-.card h3{position:absolute;inset:0;z-index:3;margin:0;padding:0;background:none;pointer-events:none}
-.card .ttl{display:flex;align-items:flex-end;width:100%;height:100%;margin:0;border:0;padding:1rem 1.15rem;text-align:left;font:600 clamp(1.05rem,1.85vw,1.3rem)/1.25 var(--serif);color:#fff;background:linear-gradient(0deg,rgba(10,51,88,.78) 0%,rgba(10,51,88,.18) 52%,rgba(0,0,0,0) 100%);cursor:pointer;pointer-events:auto;transition:align-items .25s ease,padding .25s ease,background .25s ease}
-.card:hover .ttl,.card:focus-within .ttl,.card.open .ttl{align-items:flex-start;padding-top:1.25rem;background:none}
+.card h3{position:absolute;inset:0;z-index:3;margin:0;padding:0;background:none;pointer-events:none;display:flex;flex-direction:column;justify-content:flex-end}
+.card .ttl{display:flex;align-items:flex-end;width:100%;height:100%;margin:0;border:0;border-bottom:1px solid transparent;padding:1rem 1.15rem;text-align:left;font:600 clamp(1.05rem,1.8vw,1.25rem)/1.25 var(--serif);color:#fff;background:linear-gradient(0deg,rgba(10,51,88,.8) 0%,rgba(10,51,88,.16) 52%,rgba(0,0,0,0) 100%);cursor:pointer;pointer-events:auto;transition:height .25s ease,padding .25s ease,border-color .25s ease,background .25s ease}
+.card:hover .ttl,.card:focus-within .ttl,.card.open .ttl{height:auto;flex:0 0 auto;align-items:flex-start;padding:1.1rem 1.15rem .55rem;margin:0 1.15rem;padding-inline:0;background:none;border-bottom-color:rgba(255,255,255,.55)}
 .card .ttl:focus-visible{outline:3px solid var(--lime);outline-offset:-3px}
-.card .desc{position:absolute;inset:0;z-index:2;margin:0;padding:3.35rem 1.15rem 1.15rem;max-width:none;overflow:auto;background:rgba(11,111,191,.9);color:#fff;font-size:.95rem;line-height:1.5;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease,visibility .28s ease}
+.card .desc{position:absolute;inset:0;z-index:2;margin:0;padding:3.85rem 1.15rem 1.1rem;max-width:none;overflow:auto;background:rgba(11,111,191,.9);color:#fff;font-size:.93rem;line-height:1.5;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease,visibility .28s ease}
 .card:hover .desc,.card:focus-within .desc,.card.open .desc{opacity:1;visibility:visible;transform:none}
 
 .admit .wrap{display:flex;flex-wrap:wrap;gap:2rem;align-items:center;justify-content:space-between}
