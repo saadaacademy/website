@@ -171,6 +171,15 @@ footer .flinks{display:flex;gap:1.25rem}footer .flinks a{color:#cfe0ee}
 .about-close:hover{background:var(--blue);color:#fff}
 :root[data-theme="dark"] .about-drop-lead{color:#9be15d}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .about-drop-lead{color:#9be15d}}
+
+.mammad-photo-card{display:flex;flex-wrap:wrap;gap:1.25rem;align-items:center;background:var(--tint);border:1px solid var(--line);border-radius:16px;padding:1.15rem 1.35rem;margin-bottom:1.5rem;box-shadow:0 8px 22px rgba(10,51,88,.06)}
+.mammad-photo{width:240px;max-width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center;border-radius:12px;border:1px solid var(--line);flex:0 0 auto}
+.mammad-photo-cap{flex:1 1 220px;min-width:0}
+.mammad-photo-cap strong{display:block;font-family:var(--serif);font-size:1.12rem;color:var(--navy);margin-bottom:.3rem}
+:root[data-theme="dark"] .mammad-photo-cap strong{color:#9be15d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mammad-photo-cap strong{color:#9be15d}}
+.mammad-photo-cap span{display:block;font-size:.96rem;color:var(--muted)}
+
 .tl-boxes{position:relative;display:grid;gap:1.5rem}
 .tl-boxes::before{content:"";position:absolute;top:24px;bottom:24px;left:22px;width:2px;background:var(--line);z-index:0}
 .tl-box{position:relative;z-index:1;display:grid;grid-template-columns:46px minmax(0,1fr);gap:1.25rem;align-items:start;background:var(--tint);border:1px solid var(--line);border-radius:16px;padding:clamp(1.25rem,2.8vw,1.85rem);box-shadow:0 10px 26px rgba(10,51,88,.07)}
@@ -318,6 +327,15 @@ header,body::before,.card img,.card .desc,.hfade,.contact .cbtns .btn,.nav-dd-ch
     <h3 class="about-drop-lead">ശൈഖുനാ മമ്മദ് മുസ്ലിയാർ; മേൽമുറി ദേശത്തിന്റെ സൗഭാഗ്യം</h3>
     <button type="button" class="about-close">Close</button>
   </div>
+
+  <div class="mammad-photo-card">
+    <img class="mammad-photo" src="images/mammad-musliyar.jpg" alt="Green-domed shrine and arched structure associated with Mammad Musliyar" loading="lazy">
+    <div class="mammad-photo-cap">
+      <strong>ശൈഖുനാ മമ്മദ് മുസ്ലിയാർ</strong>
+      <span>മേൽമുറി ദേശത്തിന്റെ സൗഭാഗ്യം</span>
+    </div>
+  </div>
+
   <div class="tl-boxes">
     <article class="tl-box">
       <div class="tl-badge" aria-hidden="true">
