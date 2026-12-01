@@ -81,7 +81,7 @@ dt{font-size:.95rem;color:var(--muted)}
 dd{margin:0 0 1.1rem;font-weight:600;font-size:1.1rem}
 
 .msgsec{padding-bottom:1rem}
-.messages-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;align-items:stretch}
+.messages-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;align-items:start}
 .message-card{min-width:0;background:var(--tint);border:1px solid var(--line);border-radius:20px;padding:clamp(1.25rem,3vw,2rem);box-shadow:0 12px 32px rgba(10,51,88,.08);position:relative;overflow:hidden}
 .message-card::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--blue),var(--green),var(--lime))}
 .message-card h2{font-size:clamp(1.5rem,2.5vw,2rem);margin-bottom:1rem}
@@ -89,6 +89,9 @@ dd{margin:0 0 1.1rem;font-weight:600;font-size:1.1rem}
 .sig{font-weight:600;margin-top:1rem}.sig span{display:block;color:var(--muted);font-weight:400;font-size:.95rem}
 .message-card .body p{font-size:1rem;max-width:none}
 .message-card .body p:first-child{font-family:var(--serif);font-size:1.12rem;line-height:1.5}
+.msg-more[hidden]{display:none}
+.msg-tab{display:inline-flex;align-items:center;gap:.4rem;margin-top:.35rem;padding:.45rem 1.05rem;border-radius:999px;border:1.5px solid var(--blue);background:transparent;color:var(--blue);font:600 .9rem var(--sans);cursor:pointer;transition:background-color .15s,color .15s}
+.msg-tab:hover{background:var(--blue);color:#fff}
 
 .inst{background:var(--tint)}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:2rem}
@@ -187,7 +190,7 @@ footer .facts{grid-template-columns:1fr 1fr}
 }
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
-header,body::before,.card img,.card .desc,.hfade,.contact .cbtns .btn,.nav-dd-chev,.card .ttl,.card .ttl::before{transition:none}
+header,body::before,.card img,.card .desc,.hfade,.contact .cbtns .btn,.nav-dd-chev,.card .ttl,.card .ttl::before,.msg-tab{transition:none}
 .hvid,.hfade{display:none}
 .hero{background:#000 url(images/hero-2.jpg) center/cover no-repeat}
 }
@@ -251,7 +254,10 @@ header,body::before,.card img,.card .desc,.hfade,.contact .cbtns .btn,.nav-dd-ch
 <div class="body">
 <p>Education is more than the pursuit of knowledge; it is about shaping character, nurturing values, and transforming lives. At Sa’ada Academy, we go beyond academic excellence to raise a morally responsible, compassionate generation grounded in integrity, while making quality higher education and humanitarian support accessible to the underprivileged and needy.</p>
 <p>Financial hardship should never stand in the way of learning or personal growth—everyone deserves the opportunity to fulfil their potential. Guided by our founding ideals, we remain committed to empowering individuals, uplifting communities, and inspiring lasting positive change.</p>
+<div class="msg-more" hidden>
 <p>I sincerely thank our faculty, staff, supporters, and well-wishers who make this journey possible. Together, let us build a future where knowledge enlightens minds, values shape character, and opportunities transform lives.</p>
+</div>
+<button type="button" class="msg-tab" aria-expanded="false" data-more="Read more" data-less="Show less">Read more</button>
 </div>
 </article>
 
@@ -262,7 +268,10 @@ header,body::before,.card img,.card .desc,.hfade,.contact .cbtns .btn,.nav-dd-ch
 <div class="body">
 <p>At Sa’ada Academy, our strength lies in our commitment to education, empowerment, and service to humanity. We strive to create meaningful opportunities that help individuals grow, communities prosper, and future generations lead with knowledge and strong values.</p>
 <p>Every initiative we undertake reflects our belief that even a small effort can make a lasting difference in someone's life. With the dedication of our team and the continued support of our well-wishers, we look forward to reaching more people and creating a positive impact in society.</p>
+<div class="msg-more" hidden>
 <p>Together, let us continue our journey towards a brighter future and success here and hereafter.</p>
+</div>
+<button type="button" class="msg-tab" aria-expanded="false" data-more="Read more" data-less="Show less">Read more</button>
 </div>
 </article>
 </div>
@@ -424,6 +433,16 @@ navDdBtn.addEventListener('click',function(e){e.stopPropagation();var o=navDd.cl
 document.addEventListener('click',function(e){if(!navDd.contains(e.target)){navDd.classList.remove('open');navDdBtn.setAttribute('aria-expanded','false')}});
 }
 n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('open');b.setAttribute('aria-expanded','false')}});
+document.querySelectorAll('.msg-tab').forEach(function(btn){
+btn.addEventListener('click',function(){
+var body=btn.closest('.body'),more=body?body.querySelector('.msg-more'):null;
+if(!more)return;
+var open=more.hidden;
+more.hidden=!open;
+btn.setAttribute('aria-expanded',String(open));
+btn.textContent=open?(btn.getAttribute('data-less')||'Show less'):(btn.getAttribute('data-more')||'Read more');
+});
+});
 document.querySelectorAll('.card').forEach(function(c){var t=c.querySelector('.ttl');t.addEventListener('click',function(){var o=c.classList.toggle('open');t.setAttribute('aria-expanded',o)})});
 if(document.body.hasAttribute('data-solid')){d.classList.add('scrolled')}
 else{var s=function(){d.classList.toggle('scrolled',window.scrollY>40)};window.addEventListener('scroll',s,{passive:true});s()}
