@@ -80,7 +80,7 @@ dt{font-size:.95rem;color:var(--muted)}
 dd{margin:0 0 1.1rem;font-weight:600;font-size:1.1rem}
 
 .msgsec{padding-bottom:1rem}
-.messages-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;align-items:stretch}
+.messages-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;align-items:start}
 .message-card{min-width:0;background:var(--tint);border:1px solid var(--line);border-radius:20px;padding:clamp(1.25rem,3vw,2rem);box-shadow:0 12px 32px rgba(10,51,88,.08);position:relative;overflow:hidden}
 .message-card::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--blue),var(--green),var(--lime))}
 .message-card h2{font-size:clamp(1.45rem,2.4vw,1.9rem);margin-bottom:1rem}
@@ -88,6 +88,9 @@ dd{margin:0 0 1.1rem;font-weight:600;font-size:1.1rem}
 .sig{font-weight:700;margin-top:1rem}.sig span{display:block;color:var(--muted);font-weight:400;font-size:.95rem}
 .message-card .body p{font-size:1.02rem;max-width:none}
 .message-card .body p:first-child{font-family:var(--serif);font-size:1.12rem;line-height:1.65;font-weight:500}
+.msg-more[hidden]{display:none}
+.msg-tab{display:inline-flex;align-items:center;gap:.4rem;margin-top:.35rem;padding:.45rem 1.05rem;border-radius:999px;border:1.5px solid var(--blue);background:transparent;color:var(--blue);font:600 .9rem var(--sans);cursor:pointer;transition:background-color .15s,color .15s}
+.msg-tab:hover{background:var(--blue);color:#fff}
 
 .inst{background:var(--tint)}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:2rem}
@@ -186,7 +189,7 @@ footer .facts{grid-template-columns:1fr 1fr}
 }
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
-header,body::before,.card img,.card .desc,.hfade,.contact .cbtns .btn,.nav-dd-chev,.card .ttl,.card .ttl::before{transition:none}
+header,body::before,.card img,.card .desc,.hfade,.contact .cbtns .btn,.nav-dd-chev,.card .ttl,.card .ttl::before,.msg-tab{transition:none}
 .hvid,.hfade{display:none}
 .hero{background:#000 url(images/hero-2.jpg) center/cover no-repeat}
 }
@@ -250,7 +253,10 @@ header,body::before,.card img,.card .desc,.hfade,.contact .cbtns .btn,.nav-dd-ch
 <div class="body">
 <p>إن التعليم يتجاوز مجرد تحصيل المعرفة؛ فهو بناءٌ للشخصية، وغرسٌ للقيم، وصناعةٌ للتغيير الإيجابي في حياة الإنسان. في أكاديمية السعادة، نتطلع إلى ما هو أبعد من التفوق الأكاديمي لتنشئة جيلٍ يتحلى بالمسؤولية الأخلاقية والرحمة والنزاهة، مع إتاحة التعليم العالي الجيد والدعم الإنساني للفئات المحتاجة والأقل حظاً.</p>
 <p>ينبغي ألا تقف الصعوبات المالية عائقاً أمام التعلم أو النمو الشخصي؛ فلكل فرد الحق في تحقيق طموحاته وإمكاناته. وانطلاقاً من مبادئنا التأسيسية، نواصل التزامنا بتمكين الأفراد والارتقاء بالمجتمعات وإحداث أثر إيجابي مستدام.</p>
+<div class="msg-more" hidden>
 <p>أتقدم بخالص الشكر والتقدير لأعضاء الهيئة التدريسية والإدارية والداعمين والمحبين الذين يجعلون هذه المسيرة ممكنة. معاً نبني مستقبلاً ينير فيه العلم العقول، وتصوغ القيم الشخصية، وتفتح الفرص آفاقاً جديدة للحياة.</p>
+</div>
+<button type="button" class="msg-tab" aria-expanded="false" data-more="اقرأ المزيد" data-less="عرض أقل">اقرأ المزيد</button>
 </div>
 </article>
 
@@ -261,7 +267,10 @@ header,body::before,.card img,.card .desc,.hfade,.contact .cbtns .btn,.nav-dd-ch
 <div class="body">
 <p>تكمن قوتنا في أكاديمية السعادة في التزامنا الراسخ بالتعليم والتمكين وخدمة الإنسانية. ونسعى جاهدين لخلق فرصٍ هادفة تساعد الأفراد على النمو، والمجتمعات على الازدهار، والأجيال القادمة على القيادة بالعلم والقيم الأصيلة.</p>
 <p>تعكس كل مبادرة نطلقها إيماننا بأن أي جهد مخلص — مهما كان بسيطاً — قادر على إحداث فرق دائم في حياة إنسان. وبفضل تفاني فريق عملنا واستمرار دعم المحسنين والمحبين، نتطلع إلى الوصول إلى شرائح أوسع وتحقيق أثر إيجابي ملموس في المجتمع.</p>
+<div class="msg-more" hidden>
 <p>فلنواصل معاً مسيرتنا نحو مستقبل أكثر إشراقاً ونجاحٍ في الدنيا والآخرة.</p>
+</div>
+<button type="button" class="msg-tab" aria-expanded="false" data-more="اقرأ المزيد" data-less="عرض أقل">اقرأ المزيد</button>
 </div>
 </article>
 </div>
@@ -423,6 +432,16 @@ navDdBtn.addEventListener('click',function(e){e.stopPropagation();var o=navDd.cl
 document.addEventListener('click',function(e){if(!navDd.contains(e.target)){navDd.classList.remove('open');navDdBtn.setAttribute('aria-expanded','false')}});
 }
 n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('open');b.setAttribute('aria-expanded','false')}});
+document.querySelectorAll('.msg-tab').forEach(function(btn){
+btn.addEventListener('click',function(){
+var body=btn.closest('.body'),more=body?body.querySelector('.msg-more'):null;
+if(!more)return;
+var open=more.hidden;
+more.hidden=!open;
+btn.setAttribute('aria-expanded',String(open));
+btn.textContent=open?(btn.getAttribute('data-less')||'عرض أقل'):(btn.getAttribute('data-more')||'اقرأ المزيد');
+});
+});
 document.querySelectorAll('.card').forEach(function(c){var t=c.querySelector('.ttl');t.addEventListener('click',function(){var o=c.classList.toggle('open');t.setAttribute('aria-expanded',o)})});
 if(document.body.hasAttribute('data-solid')){d.classList.add('scrolled')}
 else{var s=function(){d.classList.toggle('scrolled',window.scrollY>40)};window.addEventListener('scroll',s,{passive:true});s()}
