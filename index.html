@@ -6,193 +6,177 @@
 <title>Sa’ada Academy | Success here and hereafter</title>
 <meta name="description" content="Sa’ada Academy is a group of institutions in Malappuram, Kerala, shaping a morally responsible generation and supporting the poor and needy through higher education.">
 <link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Sen:wght@400;500;600&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@400;500;600&family=Noto+Sans+Malayalam:wght@400;600&display=swap">
 <style>
-:root{--bg:#fbfcfa;--ink:#16222d;--muted:#51606d;--line:#d9e1e6;--tint:#eef5fa;--navy:#0a3358;--blue:#0b6fbf;--green:#2db34a;--lime:#8dc63f;
---serif:"Sen","Noto Sans Malayalam",system-ui,-apple-system,"Segoe UI",sans-serif;--sans:"Roboto","Noto Sans Malayalam",system-ui,-apple-system,"Segoe UI",sans-serif;
-box-sizing:border-box;padding-top:0;padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1821;--ink:#e8eef2;--muted:#a3b2bd;--line:#26384a;--tint:#112535;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0d1821;--ink:#e8eef2;--muted:#a3b2bd;--line:#26384a;--tint:#112535;color-scheme:dark}
-html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+:root{--bg:#faf8f3;--ink:#0e1a24;--muted:#55636f;--line:#ded8cb;--tint:#f1ede2;--navy:#0a3358;--green:#1f9d55;--gold:#c9a24b;--hdr:rgba(250,248,243,.92);
+--disp:"Fraunces","Noto Sans Malayalam",Georgia,serif;--body:"Inter","Noto Sans Malayalam",system-ui,-apple-system,"Segoe UI",sans-serif;
+box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1620;--ink:#ecf0f2;--muted:#a5b3bd;--line:#24364a;--tint:#112231;--hdr:rgba(12,22,32,.92);color-scheme:dark}
+.logo-dark{display:none!important}.logo-light{display:block!important}}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
 *,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--sans)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:transparent;z-index:20}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.7 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;transition:background-color .3s}
+html.scrolled body::before{background:var(--hdr)}
 img{max-width:100%;display:block}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
-.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
-h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0}
-h2{font-size:clamp(1.9rem,4.5vw,2.75rem);margin-bottom:1rem}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--disp);margin:0;font-weight:400;line-height:1.1;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,5vw,3.4rem);margin-bottom:1.25rem}
 p{margin:0 0 1rem;max-width:62ch}
+section{padding:clamp(4rem,9vw,7.5rem) 0}
+.btn{display:inline-block;text-decoration:none;font-weight:500;padding:.85rem 1.7rem;border-radius:999px;border:1.5px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;font:500 1rem var(--body);transition:background-color .2s,color .2s,border-color .2s}
+.btn:hover{background:transparent;color:var(--navy)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+@media (prefers-color-scheme:dark){.btn{background:var(--gold);border-color:var(--gold);color:#10202e}.btn:hover{background:transparent;color:var(--gold)}}
 
-header{position:fixed;top:0;left:0;right:0;z-index:10;padding-top:env(safe-area-inset-top,0px);background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0));color:#fff;transition:background-color .25s,box-shadow .25s,color .25s}
-body::before{transition:background-color .25s,box-shadow .25s,color .25s}
-.bar{display:flex;align-items:center;justify-content:space-between;height:72px}
-.brand img{height:44px;width:auto}
-nav ul{display:flex;align-items:center;gap:1.5rem;list-style:none;margin:0;padding:0}
-nav a{text-decoration:none;font-weight:400;padding:.5rem 0;border-bottom:2px solid transparent}
-nav a:hover{border-bottom-color:var(--lime)}
-nav a[aria-current="page"]{border-bottom-color:var(--lime)}
-nav a.give{background:var(--green);color:#06210f;padding:.5rem 1.1rem;border-radius:999px;border:0;font-weight:500}
-nav a.lang-switch{border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:.3rem .85rem;font-size:.88rem}
-nav a.lang-switch:hover{background:rgba(255,255,255,.15);border-bottom-color:rgba(255,255,255,.55)}
-.menu{display:none;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;padding:.45rem .8rem;font:inherit}
+header{position:fixed;inset:0 0 auto;z-index:10;padding-top:env(safe-area-inset-top,0px);color:#fff;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent);transition:background-color .3s,color .3s,box-shadow .3s}
+.bar{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand img{height:42px;width:auto}
+nav ul{display:flex;align-items:center;gap:1.7rem;list-style:none;margin:0;padding:0}
+nav a,.dd-btn{text-decoration:none;font-size:.97rem;padding:.4rem 0;border-bottom:1.5px solid transparent}
+nav a:hover,.dd-btn:hover,.dd.open .dd-btn{border-bottom-color:var(--gold)}
+nav a.give{background:var(--gold);color:#10202e;padding:.5rem 1.2rem;border-radius:999px;font-weight:600;border:0}
+nav a.lang{border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:.25rem .85rem;font-size:.9rem}
+.menu{display:none;background:none;border:1px solid rgba(255,255,255,.5);color:inherit;border-radius:999px;padding:.45rem 1rem;font:inherit}
 .logo-dark{display:none}
-html.scrolled .logo-dark{display:block}
-html.scrolled .logo-light{display:none}
-html.scrolled header{background:#fff;color:#16222d;box-shadow:0 1px 14px rgba(0,0,0,.14)}
-html.scrolled body::before{background:#fff}
-html.scrolled nav a:hover,html.scrolled nav a[aria-current="page"]{border-bottom-color:var(--blue)}
-html.scrolled nav a.lang-switch{border-color:var(--line);color:var(--ink)}
-html.scrolled nav a.lang-switch:hover{background:var(--tint);border-bottom-color:var(--line)}
-html.scrolled .menu{color:#16222d;border-color:rgba(0,0,0,.35)}
-html.scrolled nav{background:#fff}
-@media (min-width:860px){html.scrolled nav{background:transparent}}
+html.scrolled header{background:var(--hdr);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+html.scrolled .logo-dark{display:block}html.scrolled .logo-light{display:none}
+html.scrolled nav a.lang{border-color:var(--line)}
+html.scrolled .menu{border-color:var(--line)}
+.dd{position:relative}
+.dd-btn{background:none;border:0;border-bottom:1.5px solid transparent;color:inherit;font:inherit;font-size:.97rem;cursor:pointer;display:inline-flex;gap:.35rem}
+.dd-menu{display:none;position:absolute;top:calc(100% + .5rem);left:50%;transform:translateX(-50%);min-width:210px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 36px rgba(0,0,0,.18);padding:.4rem;z-index:30}
+.dd.open .dd-menu{display:block}
+.dd-menu a{display:block;padding:.65rem 1rem;border:0;border-radius:9px;white-space:nowrap}
+.dd-menu a:hover{background:var(--tint)}
 
-.nav-dd{position:relative}
-.nav-dd-btn{display:inline-flex;align-items:center;gap:.35rem;background:none;border:0;border-bottom:2px solid transparent;padding:.5rem 0;color:inherit;font:inherit;font-weight:400;cursor:pointer}
-.nav-dd-btn:hover,.nav-dd.open .nav-dd-btn{border-bottom-color:var(--lime)}
-html.scrolled .nav-dd-btn:hover,html.scrolled .nav-dd.open .nav-dd-btn{border-bottom-color:var(--blue)}
-.nav-dd-chev{font-size:.75rem;transition:transform .2s ease}
-.nav-dd.open .nav-dd-chev{transform:rotate(180deg)}
-.nav-dd-menu{display:none;position:absolute;top:calc(100% + .45rem);left:50%;transform:translateX(-50%);min-width:210px;background:#fff;color:#16222d;border-top:3px solid var(--blue);border-radius:4px;box-shadow:0 12px 28px rgba(0,0,0,.18);padding:.35rem 0;z-index:30}
-.nav-dd.open .nav-dd-menu{display:block}
-.nav-dd-menu a{display:block;padding:.7rem 1.15rem;border:0!important;font-size:.96rem;color:#16222d;white-space:nowrap}
-.nav-dd-menu a + a{border-top:1px solid #eef2f6!important}
-.nav-dd-menu a:hover{background:#f3f7fa;color:var(--blue)}
-
-.hero{background:#000;color:#fff;min-height:clamp(540px,85vh,780px);position:relative;padding:calc(clamp(4rem,12vw,8rem) + 72px + env(safe-area-inset-top,0px)) 0 clamp(7rem,14vw,10rem)}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.7),rgba(0,0,0,.4) 55%,rgba(0,0,0,.75))}
+.hero{position:relative;background:#000 center/cover;color:#fff;min-height:100svh;display:flex;align-items:flex-end;padding:calc(120px + env(safe-area-inset-top,0px)) 0 clamp(3rem,8vw,6rem);overflow:hidden}
+.hvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,14,22,.55),rgba(6,14,22,.25) 40%,rgba(6,14,22,.88))}
 .hero .wrap{position:relative;z-index:2}
-.hero h1{font-size:clamp(2.6rem,8vw,5.2rem);max-width:14ch;font-weight:400;line-height:1.2;margin-bottom:2rem}
-.btns{display:flex;flex-wrap:wrap;gap:.9rem}
-.btn{display:inline-block;text-decoration:none;font-weight:600;padding:.85rem 1.6rem;border-radius:999px;border:2px solid transparent}
-.btn.solid{background:#000;color:#fff}
-.btn.solid:hover{background:#222}
-.wavefill{fill:var(--bg)}
-.wave{z-index:2;position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(60px,10vw,120px)}
+.hero h1{font-size:clamp(3.2rem,11vw,8.5rem);font-weight:300;line-height:1;max-width:11ch;margin-bottom:2rem;text-wrap:balance}
+.hero p{font-size:1.15rem;max-width:44ch;color:#e9eef2}
+.hero .btn{background:#fff;border-color:#fff;color:var(--navy)}
+.hero .btn:hover{background:transparent;color:#fff}
 
-section{padding:clamp(3.5rem,8vw,6rem) 0}
-.about{display:block;text-align:center}
-.about h2{max-width:none;font-size:clamp(1rem,4.8vw,2.5rem);margin:0 auto 1rem;text-wrap:balance}
-.about .lead{font-family:var(--serif);font-size:clamp(1.1rem,1.9vw,1.45rem);line-height:1.45;max-width:none;margin:0 auto;text-wrap:balance}
-dl{margin:0;padding-left:1.5rem;border-left:4px solid;border-image:linear-gradient(var(--blue),var(--lime)) 1}
-dt{font-size:.95rem;color:var(--muted)}
-dd{margin:0 0 1.1rem;font-weight:600;font-size:1.1rem}
+.about .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+.about h2{margin:0}
+.lead{font-family:var(--disp);font-size:clamp(1.25rem,2.2vw,1.65rem);line-height:1.5;font-weight:300;margin:.4rem 0 0}
 
-.msgsec{padding-bottom:1rem}
-.messages-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;align-items:start}
-.message-card{min-width:0;background:var(--tint);border:1px solid var(--line);border-radius:20px;padding:clamp(1.25rem,3vw,2rem);box-shadow:0 12px 32px rgba(10,51,88,.08);position:relative;overflow:hidden}
-.message-card::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--blue),var(--green),var(--lime))}
-.message-card h2{font-size:clamp(1.5rem,2.5vw,2rem);margin-bottom:1rem}
-.portrait{display:block;width:100%;max-width:220px;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:14px;margin-top:1.25rem}
-.sig{font-weight:600;margin-top:1rem}.sig span{display:block;color:var(--muted);font-weight:400;font-size:.95rem}
-.message-card .body p{font-size:1rem;max-width:none}
-.message-card .body p:first-child{font-family:var(--serif);font-size:1.12rem;line-height:1.5}
+.msgsec{background:var(--tint)}
+.msg{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.msg+.msg{margin-top:clamp(3.5rem,8vw,6rem);padding-top:clamp(3.5rem,8vw,6rem);border-top:1px solid var(--line)}
+.msg:nth-child(even){grid-template-columns:1fr minmax(220px,300px)}
+.msg:nth-child(even) figure{order:2}
+.msg figure{margin:0}
+.portrait{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:999px 999px 6px 6px;background:var(--line)}
+.sig{font-weight:600;margin:1.1rem 0 0;line-height:1.4}.sig span{display:block;color:var(--muted);font-weight:400;font-size:.95rem}
+.msg h2{font-size:clamp(1.7rem,3.4vw,2.5rem)}
+.msg .first{font-family:var(--disp);font-size:clamp(1.3rem,2.2vw,1.7rem);line-height:1.45;font-weight:300;max-width:none}
 .msg-more[hidden]{display:none}
-.msg-tab{display:inline-flex;align-items:center;gap:.4rem;margin-top:.35rem;padding:.45rem 1.05rem;border-radius:999px;border:1.5px solid var(--blue);background:transparent;color:var(--blue);font:600 .9rem var(--sans);cursor:pointer;transition:background-color .15s,color .15s}
-.msg-tab:hover{background:var(--blue);color:#fff}
+.msg-tab{background:none;border:0;border-bottom:1.5px solid var(--gold);padding:.2rem 0;color:var(--ink);font:500 1rem var(--body);cursor:pointer}
 
-.inst{background:var(--tint)}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:2rem}
-.card,.card:nth-child(n+4){grid-column:auto;min-width:0;aspect-ratio:4/3;position:relative;overflow:hidden;border-radius:12px;cursor:pointer;background:#0a3358;box-shadow:0 8px 22px rgba(10,51,88,.12)}
-.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
-.card:hover img,.card:focus-within img,.card.open img{transform:scale(1.04)}
+.instwrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,6vw,5rem);align-items:start;margin-top:2.5rem}
+.ilist{list-style:none;margin:0;padding:0}
+.ilist li{border-top:1px solid var(--line);padding:1.5rem 0 1.5rem 1.25rem;position:relative;cursor:pointer;transition:opacity .25s}
+.ilist li:last-child{border-bottom:1px solid var(--line)}
+.ilist li::before{content:"";position:absolute;left:0;top:1.6rem;bottom:1.6rem;width:3px;background:var(--gold);transform:scaleY(0);transition:transform .25s}
+.ilist li.on::before{transform:scaleY(1)}
+.ilist:hover li:not(.on){opacity:.55}
+.ilist h3{font-size:clamp(1.35rem,2.4vw,1.8rem);margin-bottom:.4rem}
+.ilist p{margin:0;color:var(--muted);font-size:1rem}
+.ilist .thumb{display:none}
+.preview{position:sticky;top:calc(96px + env(safe-area-inset-top,0px));margin:0;aspect-ratio:4/5;border-radius:999px 999px 6px 6px;overflow:hidden;background:var(--navy)}
+.preview img{width:100%;height:100%;object-fit:cover;transition:opacity .25s}
 
-.card h3{position:absolute;inset:0;z-index:4;margin:0;padding:0;background:none;pointer-events:none;display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
-.card .ttl{display:block;width:100%;max-width:100%;min-width:0;margin:0;border:0;padding:1rem 1.25rem;text-align:left;font:600 clamp(.92rem,1.38vw,1.06rem)/1.28 var(--serif);color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.55);background:linear-gradient(0deg,rgba(10,51,88,.82) 0%,rgba(10,51,88,.16) 55%,rgba(0,0,0,0) 100%);cursor:pointer;pointer-events:auto;overflow-wrap:break-word;transition:background .25s ease}
-.card:hover .ttl,.card:focus-within .ttl,.card.open .ttl{background:none}
-.card .ttl::before{content:"";display:block;width:96px;height:3.5px;margin-bottom:.75rem;background:#fff;border-radius:2px;transform:scaleX(0);transform-origin:left center;transition:transform .3s ease}
-.card:hover .ttl::before,.card:focus-within .ttl::before,.card.open .ttl::before{transform:scaleX(1)}
-.card .ttl:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
-
-.card .desc{position:absolute;inset:0;z-index:2;margin:0;padding:1.2rem 1.25rem 5.4rem;max-width:none;overflow:auto;background:rgba(11,111,191,.76);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);font-size:.91rem;line-height:1.54;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease,visibility .28s ease}
-.card.card-2line .desc{padding-bottom:6.85rem}
-.card:hover .desc,.card:focus-within .desc,.card.open .desc{opacity:1;visibility:visible;transform:none}
-
+.admit{background:var(--navy);color:#fff}
 .admit .wrap{display:flex;flex-wrap:wrap;gap:2rem;align-items:center;justify-content:space-between}
-.admit .btn{background:var(--blue);color:#fff}
-.admit .btn:hover{background:var(--navy)}
+.admit h2{margin-bottom:.5rem}.admit p{margin:0;color:#d6e2ec}
+.admit .btn{background:#fff;border-color:#fff;color:var(--navy)}
+.admit .btn:hover{background:transparent;color:#fff}
 
-.give-band{background:radial-gradient(circle at 85% 20%,rgba(11,111,191,.28),transparent 45%),linear-gradient(135deg,#061829,#0a3358);color:#fff;border-top:3px solid var(--lime)}
-.give-band .wrap{display:grid;gap:1.5rem;grid-template-columns:1.5fr 1fr;align-items:center}
-.give-band .sub{font-family:var(--serif);font-weight:500;font-size:clamp(1.2rem,2.4vw,1.6rem);margin:0 0 .75rem;color:#9be15d}
-.give-band p{font-size:1.15rem}
-.give-band .btn{background:#fff;color:#0a3358;justify-self:start}
+.give-band{background:#07131e;color:#fff;border-top:3px solid var(--gold)}
+.give-band .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+.give-band .sub{font-size:clamp(1.3rem,2.4vw,1.8rem);color:var(--gold);font-weight:300;margin-bottom:1rem}
+.give-band p{color:#d3dee8}
+.give-band .btn{background:var(--gold);border-color:var(--gold);color:#10202e;margin-top:.5rem}
+.give-band .btn:hover{background:transparent;color:var(--gold)}
+.gdetails{display:grid;grid-template-columns:1fr;border:1px solid rgba(255,255,255,.2);border-radius:20px;overflow:hidden;background:rgba(255,255,255,.04)}
+.gcol{padding:1.6rem 1.75rem}
+.gcol+.gcol{border-top:1px solid rgba(255,255,255,.16)}
+.gcol h3{font-size:1.35rem;margin-bottom:1rem}
+.gcol dl{margin:0}
+.gcol dt{color:#9fb6c8;font-size:.9rem}
+.gcol dd{margin:0 0 .8rem;font-weight:500;display:flex;gap:.75rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.gcol dd:last-child{margin-bottom:0}
+.cp{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:.15rem .8rem;font:500 .82rem var(--body);cursor:pointer}
+.cp:hover{background:#fff;color:#07131e}
+.gpay-badge{display:inline-flex;background:#fff;border-radius:12px;padding:.5rem .9rem;margin-bottom:1rem}
+.gpay-badge img{height:32px;width:auto}
+.qr-slot{margin-top:1rem;width:132px;aspect-ratio:1;border:1.5px dashed rgba(255,255,255,.55);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:.9rem;line-height:1.35}
+.qr-slot span{font-size:.78rem;opacity:.8}
+.gnote{grid-column:1/-1;font-size:.95rem;opacity:.85;max-width:none;margin:0}
 
-.gdetails{grid-column:1/-1;max-width:860px;width:100%;margin-inline:auto;display:grid;grid-template-columns:1.15fr 1fr;background:rgba(3,9,16,.78);border:1px solid rgba(255,255,255,.18);border-radius:16px;box-shadow:0 18px 42px rgba(0,0,0,.45);overflow:hidden}
-.gcol{padding:1.5rem 1.75rem}
-.gcol-bank{border-right:1px solid rgba(255,255,255,.16)}
-.gcol h3{font-size:1.3rem;margin-bottom:1rem}
-.gcol dl{border:0;border-image:none;padding:0;margin:0}
-.gcol dt{color:#d9ecf7}
-.gcol dd{font-style:italic;font-weight:400;margin-bottom:.7rem}
-.gcol dl dd:last-child{margin-bottom:0}
-.gpay-badge{display:inline-flex;align-items:center;justify-content:center;background:#fff;border-radius:12px;padding:.55rem .95rem;margin-bottom:.85rem;box-shadow:0 6px 18px rgba(0,0,0,.14)}
-.gpay-badge img{height:34px;width:auto}
-.qr-slot{margin-top:1rem;width:136px;aspect-ratio:1/1;border:2px dashed rgba(255,255,255,.65);border-radius:12px;background:rgba(255,255,255,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:.88rem;line-height:1.35;color:#fff}
-.qr-slot span{font-size:.78rem;opacity:.85;margin-top:.15rem}
-.qr-slot img{width:100%;height:100%;object-fit:contain;border-radius:10px}
-.gnote{grid-column:1/-1;margin:0;font-size:.95rem!important;opacity:.9;max-width:none;text-align:center;white-space:nowrap}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(150px,17vw);gap:.75rem;margin-top:2rem}
+.gal a{display:block;overflow:hidden;border-radius:8px}
+.gal a:first-child{grid-column:span 2;grid-row:span 2;border-radius:999px 999px 8px 8px}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gal a:hover img{transform:scale(1.04)}
+.galmore{margin-top:1.75rem}
+.yt-strip{margin-top:4rem;padding-top:2.5rem;border-top:1px solid var(--line)}
+.yt-strip h3{font-size:1.6rem;margin-bottom:1.25rem}
+.yt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+.yt-card{text-decoration:none;display:block}
+.yt-card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+.yt-card span{display:block;padding-top:.7rem;font-weight:500;font-size:.98rem;line-height:1.45}
+.yt-card:hover span{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
 
-.gal{display:grid;grid-template-columns:repeat(5,1fr);gap:.75rem;margin-top:1.5rem}
-.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block}
-.galmore{margin:1.75rem 0 0}.galmore .btn{background:#000;color:#fff}.galmore .btn:hover{background:#222}
-
-.yt-strip{margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--line)}
-.yt-strip h3{font-size:1.35rem;margin-bottom:1rem}
-.yt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
-.yt-card{display:flex;flex-direction:column;text-decoration:none;background:var(--tint);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.yt-card img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.yt-card span{padding:.8rem 1rem;font-weight:500;font-size:.95rem}
-
-.ccard{background:var(--tint);border:1px solid var(--line);border-radius:20px;padding:clamp(1.5rem,4vw,2.5rem);margin-top:1.5rem}
-.contact .cinfo{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem 2.5rem;margin:0;padding:0;border:0;border-image:none}
-.cinfo dd{margin:0;font-weight:500;font-size:1.05rem}
-.contact dl a{text-decoration:none;border-bottom:1px solid var(--blue)}
-.contact .cbtns{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:1.75rem;padding-top:1.5rem;border-top:1px solid var(--line)}
-.contact .btn{border-color:var(--blue);color:var(--blue);background:transparent}
-.contact .btn:hover{background:var(--blue);color:#fff}
-.contact .cbtns .btn{padding:.4rem 1.05rem;font-size:.9rem;font-weight:500;border-width:1.5px;transition:background-color .15s,color .15s}
-.contact .cbtns .btn-icon{display:inline-flex;align-items:center;gap:.45rem}
-.btn-icon svg{width:16px;height:16px;flex:0 0 auto}
+.contact{background:var(--tint)}
+.cinfo{display:grid;grid-template-columns:repeat(2,1fr);gap:1.75rem 3rem;margin:2rem 0}
+.cinfo dt{color:var(--muted);font-size:.92rem}
+.cinfo dd{margin:0;font-family:var(--disp);font-size:1.3rem;line-height:1.35}
+.cinfo a{text-decoration:none;border-bottom:1.5px solid var(--gold)}
+.cbtns{display:flex;flex-wrap:wrap;gap:.7rem;padding-top:1.75rem;border-top:1px solid var(--line)}
+.cbtns .btn{padding:.55rem 1.3rem;font-size:.95rem}
 
 .legal{display:none;background:var(--tint)}.legal:target{display:block}
-.legal h3{font-size:1.2rem;margin:1.5rem 0 .3rem}.legal p{max-width:70ch}
+.legal h3{font-size:1.3rem;margin:1.75rem 0 .3rem}.legal p{max-width:70ch}
 
-footer{background:#000;color:#cfe0ee;padding:2.5rem 0}
-footer .wrap{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between;align-items:center}
-footer img{height:48px;width:auto}
+footer{background:#050c13;color:#cfdbe5;padding:3rem 0 2.5rem}
+footer .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;padding-bottom:2rem;margin-bottom:2rem;border-bottom:1px solid rgba(255,255,255,.16);color:#fff;font-weight:500}
+footer .facts span{display:block;font-size:.9rem;font-weight:400;color:#8fa7b9;margin-bottom:.2rem}
+footer .row{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between;align-items:center}
+footer img{height:46px;width:auto}
 footer p{margin:0;font-size:.95rem}
-footer .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;align-items:start;padding-bottom:2rem;margin-bottom:2rem;border-bottom:1px solid rgba(255,255,255,.18);color:#fff;font-weight:500}
-footer .facts span{display:block;font-size:.9rem;font-weight:400;color:#9fb6c8;margin-bottom:.15rem}
-footer .flinks{display:flex;gap:1.25rem}footer .flinks a{color:#cfe0ee}
-
-.hvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
-.hfade{position:absolute;inset:0;z-index:1;background:#000;opacity:0;pointer-events:none;transition:opacity .55s ease}.hfade.on{opacity:1}
+.flinks{display:flex;gap:1.25rem}.flinks a{color:#cfdbe5}
 
 @media (max-width:860px){
 .menu{display:block}
-nav{position:absolute;left:0;right:0;top:calc(72px + env(safe-area-inset-top,0px));background:var(--navy);display:none;padding:1rem 1.25rem 1.5rem;border-top:1px solid rgba(255,255,255,.15)}
+nav{position:absolute;left:0;right:0;top:calc(76px + env(safe-area-inset-top,0px));background:var(--navy);color:#fff;display:none;padding:1rem 1.25rem 1.5rem}
 nav.open{display:block}
-nav ul{flex-direction:column;align-items:flex-start;gap:.5rem}
-nav a{display:inline-block}
-.nav-dd-menu{position:static;transform:none;min-width:0;margin-top:.35rem;background:rgba(255,255,255,.08);color:#fff;box-shadow:none;border-top:2px solid var(--lime)}
-.nav-dd-menu a{color:#fff;padding:.55rem .9rem}
-.nav-dd-menu a + a{border-top-color:rgba(255,255,255,.14)!important}
-.nav-dd-menu a:hover{background:rgba(255,255,255,.12);color:#fff}
-.give-band .wrap,.messages-grid,.cards,.gdetails,.yt-grid,.contact .cinfo{grid-template-columns:1fr}
-.card,.card:nth-child(n+4){grid-column:auto;aspect-ratio:4/3}
-.gcol-bank{border-right:0;border-bottom:1px solid rgba(255,255,255,.16)}
-.gnote{white-space:normal}
-.gal{grid-template-columns:1fr 1fr}
+nav ul{flex-direction:column;align-items:flex-start;gap:.6rem}
+.dd-menu{position:static;transform:none;background:rgba(255,255,255,.08);color:#fff;border:0;box-shadow:none;margin-top:.4rem}
+.dd-menu a:hover{background:rgba(255,255,255,.12)}
+.about .wrap,.msg,.msg:nth-child(even),.instwrap,.give-band .wrap,.cinfo,.yt-grid{grid-template-columns:1fr}
+.msg:nth-child(even) figure{order:0}
+.msg figure{max-width:260px}
+.preview{display:none}
+.ilist li{padding-left:0}.ilist li::before{display:none}.ilist:hover li:not(.on){opacity:1}
+.ilist .thumb{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;margin-bottom:1rem}
+.gal{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(130px,34vw)}
+.gal a:first-child{grid-column:span 2;grid-row:span 2}
 footer .facts{grid-template-columns:1fr 1fr}
 }
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
-header,body::before,.card img,.card .desc,.hfade,.contact .cbtns .btn,.nav-dd-chev,.card .ttl,.card .ttl::before,.msg-tab{transition:none}
-.hvid,.hfade{display:none}
-.hero{background:#000 url(images/hero-2.jpg) center/cover no-repeat}
+*{transition:none!important}
+.hvid{display:none}
+.hero{background-image:url(images/hero-2.jpg)}
 }
 </style>
 </head>
@@ -204,19 +188,16 @@ header,body::before,.card img,.card .desc,.hfade,.contact .cbtns .btn,.nav-dd-ch
 <nav id="nav" aria-label="Main">
 <ul>
 <li><a href="#home">Home</a></li>
-<li class="nav-dd">
-<button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="about-dd-menu">About <span class="nav-dd-chev" aria-hidden="true">▾</span></button>
-<div class="nav-dd-menu" id="about-dd-menu">
-<a href="melmuri.html">Melmuri</a>
-<a href="mammad-musliyar.html">Mammad Musliyar</a>
-</div>
+<li class="dd">
+<button type="button" class="dd-btn" aria-expanded="false" aria-controls="about-dd">About <span aria-hidden="true">▾</span></button>
+<div class="dd-menu" id="about-dd"><a href="melmuri.html">Melmuri</a><a href="mammad-musliyar.html">Mammad Musliyar</a></div>
 </li>
 <li><a href="#institutions">Institutions</a></li>
 <li><a href="gallery.html">Gallery</a></li>
 <li><a href="#admission">Admission</a></li>
 <li><a href="#contact">Contact</a></li>
 <li><a class="give" href="#give">Give</a></li>
-<li><a class="lang-switch" href="ar.html" lang="ar">العربية</a></li>
+<li><a class="lang" href="ar.html" lang="ar">العربية</a></li>
 </ul>
 </nav>
 </div>
@@ -224,35 +205,28 @@ header,body::before,.card img,.card .desc,.hfade,.contact .cbtns .btn,.nav-dd-ch
 
 <main id="home">
 <div class="hero">
-<video class="hvid" autoplay muted loop playsinline preload="metadata" poster="images/hero-2.jpg" aria-hidden="true"><source src="images/hero.mp4" type="video/mp4"></video><div class="hfade" aria-hidden="true"></div>
+<video class="hvid" autoplay muted loop playsinline preload="metadata" poster="images/hero-2.jpg" aria-hidden="true"><source src="images/hero.mp4" type="video/mp4"></video>
 <div class="wrap">
 <h1>Success here and hereafter</h1>
-<div class="btns">
-<a class="btn solid" href="#institutions">Explore our institutions</a>
+<p>A group of institutions in Malappuram, Kerala, built on knowledge, character and service.</p>
+<div class="btns"><a class="btn" href="#institutions">Explore our institutions</a></div>
 </div>
-</div>
-<svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#3fa9e0"/><stop offset=".5" stop-color="#2db34a"/><stop offset="1" stop-color="#8dc63f"/></linearGradient></defs>
-<path d="M0 78C180 18 330 18 520 62S900 112 1100 62 1340 20 1440 52V120H0Z" fill="url(#g)" opacity=".9"/>
-<path d="M0 100C200 56 380 60 560 92S940 118 1120 84 1360 54 1440 80V120H0Z" class="wavefill"/>
-</svg>
 </div>
 
-<section id="about">
-<div class="wrap about">
+<section class="about" id="about">
+<div class="wrap">
 <h2>Building a generation of knowledge, character, and purpose</h2>
 <p class="lead">Sa’ada Academy moulds a morally responsible generation and uplifts the poor and needy by providing higher education and support through its extensive systems.</p>
 </div>
 </section>
 
 <section class="msgsec" id="message">
-<div class="wrap messages-grid">
-<article class="message-card">
-<h2>Chairman’s message</h2>
-<img class="portrait" src="images/chairman.jpg" alt="Portrait of the Chairman">
-<p class="sig">Sayyid Shaheedudheen Baqavi Al Bukhari Shimoga<span>Chairman, Sa’ada Academy</span></p>
+<div class="wrap">
+<article class="msg">
+<figure><img class="portrait" src="images/chairman.jpg" alt="Portrait of the Chairman"><figcaption class="sig">Sayyid Shaheedudheen Baqavi Al Bukhari Shimoga<span>Chairman, Sa’ada Academy</span></figcaption></figure>
 <div class="body">
-<p>Education is more than the pursuit of knowledge; it is about shaping character, nurturing values, and transforming lives. At Sa’ada Academy, we go beyond academic excellence to raise a morally responsible, compassionate generation grounded in integrity, while making quality higher education and humanitarian support accessible to the underprivileged and needy.</p>
+<h2>Chairman’s message</h2>
+<p class="first">Education is more than the pursuit of knowledge; it is about shaping character, nurturing values, and transforming lives. At Sa’ada Academy, we go beyond academic excellence to raise a morally responsible, compassionate generation grounded in integrity, while making quality higher education and humanitarian support accessible to the underprivileged and needy.</p>
 <div class="msg-more" hidden>
 <p>Financial hardship should never stand in the way of learning or personal growth—everyone deserves the opportunity to fulfil their potential. Guided by our founding ideals, we remain committed to empowering individuals, uplifting communities, and inspiring lasting positive change.</p>
 <p>I sincerely thank our faculty, staff, supporters, and well-wishers who make this journey possible. Together, let us build a future where knowledge enlightens minds, values shape character, and opportunities transform lives.</p>
@@ -260,13 +234,11 @@ header,body::before,.card img,.card .desc,.hfade,.contact .cbtns .btn,.nav-dd-ch
 <button type="button" class="msg-tab" aria-expanded="false" data-more="Read more" data-less="Show less">Read more</button>
 </div>
 </article>
-
-<article class="message-card">
-<h2>General Manager’s message</h2>
-<img class="portrait" src="images/gallery/general-manager.jpg" alt="Portrait of the General Manager">
-<p class="sig">PK Muhammed Shafi<span>General Manager, Sa’ada Academy</span></p>
+<article class="msg">
+<figure><img class="portrait" src="images/gallery/general-manager.jpg" alt="Portrait of the General Manager"><figcaption class="sig">PK Muhammed Shafi<span>General Manager, Sa’ada Academy</span></figcaption></figure>
 <div class="body">
-<p>At Sa’ada Academy, our strength lies in our commitment to education, empowerment, and service to humanity. We strive to create meaningful opportunities that help individuals grow, communities prosper, and future generations lead with knowledge and strong values.</p>
+<h2>General Manager’s message</h2>
+<p class="first">At Sa’ada Academy, our strength lies in our commitment to education, empowerment, and service to humanity. We strive to create meaningful opportunities that help individuals grow, communities prosper, and future generations lead with knowledge and strong values.</p>
 <div class="msg-more" hidden>
 <p>Every initiative we undertake reflects our belief that even a small effort can make a lasting difference in someone's life. With the dedication of our team and the continued support of our well-wishers, we look forward to reaching more people and creating a positive impact in society.</p>
 <p>Together, let us continue our journey towards a brighter future and success here and hereafter.</p>
@@ -280,26 +252,26 @@ header,body::before,.card img,.card .desc,.hfade,.contact .cbtns .btn,.nav-dd-ch
 <section class="inst" id="institutions">
 <div class="wrap">
 <h2>Our institutions</h2>
-<div class="cards">
-<article class="card"><img src="images/masjidu-ssaada.jpg" alt="The Masjidu Ssa’ada mosque" style="object-position:center 45%" loading="lazy"><h3><button type="button" class="ttl" aria-expanded="false">Masjidu Ssa’ada</button></h3><p class="desc">A centre of worship, spiritual growth, and community unity, serving as a place for prayers, religious learning, and the promotion of Islamic values.</p></article>
-<article class="card"><img src="images/dawa-college.jpg" alt="Students studying together at Islamic Da’wa College" style="object-position:center 30%" loading="lazy"><h3><button type="button" class="ttl" aria-expanded="false">Islamic Da’wa College</button></h3><p class="desc">An institution dedicated to developing knowledgeable Islamic scholars and responsible preachers through comprehensive Islamic studies, spiritual development, and Da’wah training.</p></article>
-<article class="card"><img src="images/madrasathu-ssada.jpg" alt="The Madrasathu Ssa’da building" style="object-position:center 50%" loading="lazy"><h3><button type="button" class="ttl" aria-expanded="false">Madrasathu Ssa’da</button></h3><p class="desc">Dedicated to nurturing young minds through Islamic education, moral values, and character development, shaping a generation guided by knowledge, faith, and good conduct.</p></article>
-<article class="card card-2line"><img src="images/women-institute.jpg" alt="Women students reading together" style="object-position:center 30%" loading="lazy"><h3><button type="button" class="ttl" aria-expanded="false">Institute for Women Empowerment</button></h3><p class="desc">Committed to empowering women through education, skill development, personal growth, and awareness, enabling them to become confident, independent, and active contributors to society.</p></article>
-<article class="card card-2line"><img src="images/hope-shore.jpg" alt="Children smiling and reading together" style="object-position:center 30%" loading="lazy"><h3><button type="button" class="ttl" aria-expanded="false">Hope Shore – Orphan and Widows Care</button></h3><p class="desc">A humanitarian initiative committed to supporting orphans and widows through care, education, financial assistance, and essential support, helping them lead dignified and fulfilling lives.</p></article>
-<article class="card card-2line"><img src="images/vadee-hasan.jpg" alt="Teacher guiding students studying together in a classroom at Vadee Hasan - Centre for Excellence" style="object-position:center 25%" loading="lazy"><h3><button type="button" class="ttl" aria-expanded="false">Vadee Hasan - Centre for Excellence</button></h3><p class="desc">Focused on academic excellence, structured learning, and holistic student development, preparing learners to achieve high standards of knowledge and leadership.</p></article>
-<article class="card"><img src="images/hifz-quran-college.jpg" alt="Students and teacher gathered outdoors at Hifz Quran College" style="object-position:center 25%" loading="lazy"><h3><button type="button" class="ttl" aria-expanded="false">Hifz Quran College</button></h3><p class="desc">Dedicated to guiding students in memorizing, reciting, and understanding the Holy Qur’an with proper tajweed, discipline, and spiritual grounding.</p></article>
-<article class="card card-2line"><img src="images/mmrc.jpg" alt="Books on a study table in front of library shelves at Mammad Musliyar Research Centre" style="object-position:center 45%" loading="lazy"><h3><button type="button" class="ttl" aria-expanded="false">Mammad Musliyar Research Centre (MMRC)</button></h3><p class="desc">A hub for scholarly study, archival research, and intellectual inquiry, preserving heritage and advancing thoughtful research in Islamic and social disciplines.</p></article>
-<article class="card"><img src="images/santhwanam-care.jpg" alt="Hands held gently in compassionate care at Santhwanam Care Centre" style="object-position:center 40%" loading="lazy"><h3><button type="button" class="ttl" aria-expanded="false">Santhwanam Care Centre</button></h3><p class="desc">A compassionate care and support initiative offering comfort, relief, and attentive assistance to individuals and families facing illness, hardship, or vulnerability.</p></article>
+<div class="instwrap">
+<ul class="ilist">
+<li class="on" tabindex="0"><img class="thumb" src="images/masjidu-ssaada.jpg" alt="The Masjidu Ssa’ada mosque" style="object-position:center 45%" loading="lazy"><h3>Masjidu Ssa’ada</h3><p>A centre of worship, spiritual growth, and community unity, serving as a place for prayers, religious learning, and the promotion of Islamic values.</p></li>
+<li tabindex="0"><img class="thumb" src="images/dawa-college.jpg" alt="Students studying together at Islamic Da’wa College" style="object-position:center 30%" loading="lazy"><h3>Islamic Da’wa College</h3><p>An institution dedicated to developing knowledgeable Islamic scholars and responsible preachers through comprehensive Islamic studies, spiritual development, and Da’wah training.</p></li>
+<li tabindex="0"><img class="thumb" src="images/madrasathu-ssada.jpg" alt="The Madrasathu Ssa’da building" style="object-position:center 50%" loading="lazy"><h3>Madrasathu Ssa’da</h3><p>Dedicated to nurturing young minds through Islamic education, moral values, and character development, shaping a generation guided by knowledge, faith, and good conduct.</p></li>
+<li tabindex="0"><img class="thumb" src="images/women-institute.jpg" alt="Women students reading together" style="object-position:center 30%" loading="lazy"><h3>Institute for Women Empowerment</h3><p>Committed to empowering women through education, skill development, personal growth, and awareness, enabling them to become confident, independent, and active contributors to society.</p></li>
+<li tabindex="0"><img class="thumb" src="images/hope-shore.jpg" alt="Children smiling and reading together" style="object-position:center 30%" loading="lazy"><h3>Hope Shore – Orphan and Widows Care</h3><p>A humanitarian initiative committed to supporting orphans and widows through care, education, financial assistance, and essential support, helping them lead dignified and fulfilling lives.</p></li>
+<li tabindex="0"><img class="thumb" src="images/vadee-hasan.jpg" alt="Teacher guiding students studying together in a classroom at Vadee Hasan - Centre for Excellence" style="object-position:center 25%" loading="lazy"><h3>Vadee Hasan - Centre for Excellence</h3><p>Focused on academic excellence, structured learning, and holistic student development, preparing learners to achieve high standards of knowledge and leadership.</p></li>
+<li tabindex="0"><img class="thumb" src="images/hifz-quran-college.jpg" alt="Students and teacher gathered outdoors at Hifz Quran College" style="object-position:center 25%" loading="lazy"><h3>Hifz Quran College</h3><p>Dedicated to guiding students in memorizing, reciting, and understanding the Holy Qur’an with proper tajweed, discipline, and spiritual grounding.</p></li>
+<li tabindex="0"><img class="thumb" src="images/mmrc.jpg" alt="Books on a study table in front of library shelves at Mammad Musliyar Research Centre" style="object-position:center 45%" loading="lazy"><h3>Mammad Musliyar Research Centre (MMRC)</h3><p>A hub for scholarly study, archival research, and intellectual inquiry, preserving heritage and advancing thoughtful research in Islamic and social disciplines.</p></li>
+<li tabindex="0"><img class="thumb" src="images/santhwanam-care.jpg" alt="Hands held gently in compassionate care at Santhwanam Care Centre" style="object-position:center 40%" loading="lazy"><h3>Santhwanam Care Centre</h3><p>A compassionate care and support initiative offering comfort, relief, and attentive assistance to individuals and families facing illness, hardship, or vulnerability.</p></li>
+</ul>
+<figure class="preview" aria-hidden="true"><img id="pimg" src="images/masjidu-ssaada.jpg" alt="" style="object-position:center 45%"></figure>
 </div>
 </div>
 </section>
 
 <section class="admit" id="admission">
 <div class="wrap">
-<div>
-<h2>Admission</h2>
-<p>Want to join one of our institutions? Get in touch and we will guide you through the next steps.</p>
-</div>
+<div><h2>Admission</h2><p>Want to join one of our institutions? Get in touch and we will guide you through the next steps.</p></div>
 <a class="btn" href="#contact">Ask about admission</a>
 </div>
 </section>
@@ -310,74 +282,71 @@ header,body::before,.card img,.card .desc,.hfade,.contact .cbtns .btn,.nav-dd-ch
 <h2>Support Sa’ada Academy</h2>
 <h3 class="sub">Make a Wish with your Support</h3>
 <p>Your generous support enables Sa’ada Academy to advance its mission of providing quality education, serving communities, and empowering those in need. Together, we can create opportunities and build a better society.</p>
-</div>
 <a class="btn" href="#contact">Contact us about giving</a>
+</div>
 <div class="gdetails">
-<div class="gcol gcol-bank">
+<div class="gcol">
 <h3>Bank Account Details</h3>
 <dl>
 <dt>Account Name</dt><dd>SA'ADA EDUCATIONAL &amp; CHARITABLE TRUST COMMITTEE</dd>
 <dt>Bank</dt><dd>Axis Bank</dd>
 <dt>Branch</dt><dd>Valanchery</dd>
-<dt>Account Number</dt><dd>922020062552067</dd>
-<dt>IFSC Code</dt><dd>UTIB0004026</dd>
+<dt>Account Number</dt><dd><span>922020062552067</span><button type="button" class="cp" data-c="922020062552067">Copy</button></dd>
+<dt>IFSC Code</dt><dd><span>UTIB0004026</span><button type="button" class="cp" data-c="UTIB0004026">Copy</button></dd>
 </dl>
 </div>
-<div class="gcol gcol-gpay">
+<div class="gcol">
 <h3>Google Pay</h3>
 <div class="gpay-badge"><img src="images/gpay.png" alt="Google Pay"></div>
 <dl>
 <dt>Google Pay Number</dt>
-<dd>97 4545 8598</dd>
+<dd><span>97 4545 8598</span><button type="button" class="cp" data-c="9745458598">Copy</button></dd>
 </dl>
-<div class="qr-slot" aria-label="QR code placeholder">QR Code<br><span>Coming soon</span></div>
+<div class="qr-slot" aria-label="QR code placeholder">QR Code<span>Coming soon</span></div>
 </div>
 </div>
 <p class="gnote">Please use only the details published here, and call us on +91 97454 58598 if you want to confirm them.</p>
 </div>
 </section>
 
-<section id="gallery"><div class="wrap">
+<section id="gallery">
+<div class="wrap">
 <h2>Milestones</h2>
 <p>Moments from our foundation stone ceremony and community gatherings.</p>
-<div class="gal"><a href="gallery.html"><img src="images/gallery/01-foundation-ceremony.jpg" alt="Scholars and guests seated on stage beneath the Sa’ada Academy foundation stone laying ceremony banner" loading="lazy" style="object-position:center top"></a><a href="gallery.html"><img src="images/gallery/02-foundation-stone-laying.jpg" alt="Men placing the foundation stone at night beneath an Arabic banner" loading="lazy" style="object-position:center center"></a><a href="gallery.html"><img src="images/gallery/03-mosque-foundation-ceremony.jpg" alt="A crowd gathered around the foundation stone beneath a banner for the mosque project" loading="lazy" style="object-position:center center"></a><a href="gallery.html"><img src="images/gallery/04-logo-unveiling.jpg" alt="Scholars holding up the Sa’ada Academy logo on stage" loading="lazy" style="object-position:center 40%"></a><a href="gallery.html"><img src="images/gallery/05-scholars-on-stage.jpg" alt="Scholars and guests on stage with the audience in the foreground" loading="lazy" style="object-position:center 30%"></a></div>
-<p class="galmore"><a class="btn" href="gallery.html">View all photos</a></p>
+<div class="gal">
+<a href="gallery.html"><img src="images/gallery/01-foundation-ceremony.jpg" alt="Scholars and guests seated on stage beneath the Sa’ada Academy foundation stone laying ceremony banner" loading="lazy" style="object-position:center top"></a>
+<a href="gallery.html"><img src="images/gallery/02-foundation-stone-laying.jpg" alt="Men placing the foundation stone at night beneath an Arabic banner" loading="lazy"></a>
+<a href="gallery.html"><img src="images/gallery/03-mosque-foundation-ceremony.jpg" alt="A crowd gathered around the foundation stone beneath a banner for the mosque project" loading="lazy"></a>
+<a href="gallery.html"><img src="images/gallery/04-logo-unveiling.jpg" alt="Scholars holding up the Sa’ada Academy logo on stage" loading="lazy" style="object-position:center 40%"></a>
+<a href="gallery.html"><img src="images/gallery/05-scholars-on-stage.jpg" alt="Scholars and guests on stage with the audience in the foreground" loading="lazy" style="object-position:center 30%"></a>
+</div>
+<p class="galmore"><a class="btn ghost" href="gallery.html">View all photos</a></p>
 <div class="yt-strip">
 <h3>Watch on YouTube</h3>
 <div class="yt-grid">
-<a class="yt-card" href="http://www.youtube.com/watch?v=q4y_2JlKZ4g" target="_blank" rel="noopener">
-<img src="https://i.ytimg.com/vi/q4y_2JlKZ4g/hqdefault.jpg" alt="40th Annual Dars Closing Conference in Vengad" loading="lazy">
-<span>40th Annual Dars Closing Conference (Vengad)</span>
-</a>
-<a class="yt-card" href="http://www.youtube.com/watch?v=vb0NXCUGT30" target="_blank" rel="noopener">
-<img src="https://i.ytimg.com/vi/vb0NXCUGT30/hqdefault.jpg" alt="40th Annual Dars Inaugural Conference in Vengad" loading="lazy">
-<span>40th Annual Dars Inaugural Conference (Vengad)</span>
-</a>
-<a class="yt-card" href="http://www.youtube.com/watch?v=M9_sk2eD0QE" target="_blank" rel="noopener">
-<img src="https://i.ytimg.com/vi/M9_sk2eD0QE/hqdefault.jpg" alt="Meelad Rally at Sa’ada Nagar – Vengad Melmuri (29 August 2026)" loading="lazy">
-<span>Meelad Rally – Sa’ada Nagar, Vengad Melmuri (29 Aug 2026)</span>
-</a>
+<a class="yt-card" href="http://www.youtube.com/watch?v=q4y_2JlKZ4g" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/q4y_2JlKZ4g/hqdefault.jpg" alt="40th Annual Dars Closing Conference in Vengad" loading="lazy"><span>40th Annual Dars Closing Conference (Vengad)</span></a>
+<a class="yt-card" href="http://www.youtube.com/watch?v=vb0NXCUGT30" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/vb0NXCUGT30/hqdefault.jpg" alt="40th Annual Dars Inaugural Conference in Vengad" loading="lazy"><span>40th Annual Dars Inaugural Conference (Vengad)</span></a>
+<a class="yt-card" href="http://www.youtube.com/watch?v=M9_sk2eD0QE" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/M9_sk2eD0QE/hqdefault.jpg" alt="Meelad Rally at Sa’ada Nagar – Vengad Melmuri (29 August 2026)" loading="lazy"><span>Meelad Rally – Sa’ada Nagar, Vengad Melmuri (29 Aug 2026)</span></a>
 </div>
 </div>
-</div></section>
+</div>
+</section>
 
 <section class="contact" id="contact">
 <div class="wrap">
 <h2>Contact</h2>
-<div class="ccard">
 <dl class="cinfo">
 <div><dt>Address</dt><dd>Sa’ada Nagar, Vengad Melmuri, Malappuram, Kerala</dd></div>
 <div><dt>Phone and WhatsApp</dt><dd><a href="tel:+919745458598">+91 97454 58598</a></dd></div>
 <div><dt>Email</dt><dd><a href="mailto:saadaacademy313@gmail.com">saadaacademy313@gmail.com</a></dd></div>
 <div><dt>Office hours</dt><dd>9 am to 6 pm</dd></div>
 </dl>
-<div class="btns cbtns">
-<a class="btn btn-icon" href="tel:+919745458598"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.12.37 2.33.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.27.2 2.48.57 3.6a1 1 0 0 1-.24 1l-2.23 2.2Z" fill="currentColor"/></svg><span>Call us</span></a>
-<a class="btn btn-icon" href="https://wa.me/919745458598" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.59 5.96L0 24l6.3-1.65a11.86 11.86 0 0 0 5.77 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43ZM12.08 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 7c0 5.45-4.44 9.89-9.89 9.89Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48a9 9 0 0 1-1.66-2.06c-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" fill="currentColor"/></svg><span>WhatsApp us</span></a>
-<a class="btn btn-icon" href="mailto:saadaacademy313@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2H4Zm0 2h16v.24l-8 5-8-5V8Zm0 8v-5.38l7.44 4.65a1 1 0 0 0 1.12 0L20 10.62V16H4Z" fill="currentColor"/></svg><span>Email us</span></a>
-<a class="btn btn-icon" href="https://www.facebook.com/share/1CoebiAKzt/?mibextid=wwXIfr" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z" fill="currentColor"/></svg><span>Facebook</span></a>
-<a class="btn btn-icon" href="https://www.youtube.com/@saadaacademy8933" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.12C19.54 3.57 12 3.57 12 3.57s-7.54 0-9.4.51A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.12c1.86.51 9.4.51 9.4.51s7.54 0 9.4-.51a3 3 0 0 0 2.1-2.12A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.57V8.43L15.82 12 9.6 15.57Z" fill="currentColor"/></svg><span>YouTube</span></a>
-</div>
+<div class="cbtns">
+<a class="btn" href="tel:+919745458598">Call us</a>
+<a class="btn ghost" href="https://wa.me/919745458598" rel="noopener">WhatsApp us</a>
+<a class="btn ghost" href="mailto:saadaacademy313@gmail.com">Email us</a>
+<a class="btn ghost" href="https://www.facebook.com/share/1CoebiAKzt/?mibextid=wwXIfr" rel="noopener">Facebook</a>
+<a class="btn ghost" href="https://www.youtube.com/@saadaacademy8933" target="_blank" rel="noopener">YouTube</a>
 </div>
 </div>
 </section>
@@ -416,7 +385,7 @@ header,body::before,.card img,.card .desc,.hfade,.contact .cbtns .btn,.nav-dd-ch
 <div><span>Chairman</span>Sayyid Shaheedudheen Baqavi Al Bukhari Shimoga</div>
 <div><span>General Manager</span>PK Muhammed Shafi</div>
 </div>
-<div class="wrap">
+<div class="wrap row">
 <img src="images/logo-white.png" alt="Sa’ada Academy">
 <p>© 2017–2026 Sa’ada Academy, Malappuram, Kerala</p>
 <p class="flinks"><a href="#privacy">Privacy Policy</a> <a href="#terms">Terms of Use</a> <a href="https://www.youtube.com/@saadaacademy8933" target="_blank" rel="noopener">YouTube</a></p>
@@ -427,26 +396,25 @@ header,body::before,.card img,.card .desc,.hfade,.contact .cbtns .btn,.nav-dd-ch
 (function(){
 var d=document.documentElement,b=document.querySelector('.menu'),n=document.getElementById('nav');
 b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
-var navDd=document.querySelector('.nav-dd'),navDdBtn=document.querySelector('.nav-dd-btn');
-if(navDd&&navDdBtn){
-navDdBtn.addEventListener('click',function(e){e.stopPropagation();var o=navDd.classList.toggle('open');navDdBtn.setAttribute('aria-expanded',o)});
-document.addEventListener('click',function(e){if(!navDd.contains(e.target)){navDd.classList.remove('open');navDdBtn.setAttribute('aria-expanded','false')}});
-}
 n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('open');b.setAttribute('aria-expanded','false')}});
-document.querySelectorAll('.msg-tab').forEach(function(btn){
-btn.addEventListener('click',function(){
-var body=btn.closest('.body'),more=body?body.querySelector('.msg-more'):null;
-if(!more)return;
-var open=more.hidden;
-more.hidden=!open;
-btn.setAttribute('aria-expanded',String(open));
-btn.textContent=open?(btn.getAttribute('data-less')||'Show less'):(btn.getAttribute('data-more')||'Read more');
-});
-});
-document.querySelectorAll('.card').forEach(function(c){var t=c.querySelector('.ttl');t.addEventListener('click',function(){var o=c.classList.toggle('open');t.setAttribute('aria-expanded',o)})});
-if(document.body.hasAttribute('data-solid')){d.classList.add('scrolled')}
-else{var s=function(){d.classList.toggle('scrolled',window.scrollY>40)};window.addEventListener('scroll',s,{passive:true});s()}
-var v=document.querySelector('.hvid'),fd=document.querySelector('.hfade');if(v){v.muted=true;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});if(fd){(function tick(){var t=v.duration;if(t&&!v.paused){fd.classList.toggle('on',t-v.currentTime<0.55)}requestAnimationFrame(tick)})()}}
+var dd=document.querySelector('.dd'),db=document.querySelector('.dd-btn');
+db.addEventListener('click',function(e){e.stopPropagation();var o=dd.classList.toggle('open');db.setAttribute('aria-expanded',o)});
+document.addEventListener('click',function(e){if(!dd.contains(e.target)){dd.classList.remove('open');db.setAttribute('aria-expanded','false')}});
+var s=function(){d.classList.toggle('scrolled',window.scrollY>40)};
+window.addEventListener('scroll',s,{passive:true});s();
+document.querySelectorAll('.msg-tab').forEach(function(t){t.addEventListener('click',function(){
+var m=t.closest('.body').querySelector('.msg-more'),o=m.hidden;m.hidden=!o;
+t.setAttribute('aria-expanded',String(o));
+t.textContent=o?t.getAttribute('data-less'):t.getAttribute('data-more')})});
+var lis=document.querySelectorAll('.ilist li'),pi=document.getElementById('pimg');
+function pick(li){var im=li.querySelector('.thumb');if(!im||li.classList.contains('on'))return;
+lis.forEach(function(x){x.classList.remove('on')});li.classList.add('on');
+pi.style.opacity=0;setTimeout(function(){pi.src=im.getAttribute('src');pi.style.objectPosition=im.style.objectPosition||'center';pi.style.opacity=1},180)}
+lis.forEach(function(li){['mouseenter','focus','click'].forEach(function(ev){li.addEventListener(ev,function(){pick(li)})})});
+document.querySelectorAll('.cp').forEach(function(c){c.addEventListener('click',function(){
+var v=c.getAttribute('data-c'),done=function(){c.textContent='Copied';setTimeout(function(){c.textContent='Copy'},1800)};
+try{navigator.clipboard.writeText(v).then(done,function(){})}catch(e){}})});
+var v=document.querySelector('.hvid');if(v){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})}
 })();
 </script>
 </body>
