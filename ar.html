@@ -111,15 +111,51 @@ html.scrolled .menu{border-color:var(--line)}
 .admit .btn{background:#fff;border-color:#fff;color:var(--navy)}
 .admit .btn:hover{background:transparent;color:#fff}
 
+.support .intro{color:var(--muted)}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:2.25rem}
+.scard{border:1px solid var(--line);border-radius:20px;padding:1.75rem;background:var(--tint);display:flex;flex-direction:column;gap:1rem}
+.scard h3{font-size:1.5rem}
+.scard>p{margin:0;color:var(--muted);font-size:.98rem}
+.opts{display:flex;flex-direction:column;gap:.5rem}
+.opt{text-align:start;font:500 .98rem var(--body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:.7rem 1rem;cursor:pointer;transition:border-color .2s,background-color .2s,color .2s}
+.opt:hover{border-color:var(--gold)}
+.opt[aria-checked="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.amt{margin-top:auto;padding-top:1rem;border-top:1px solid var(--line);min-height:5.4rem}
+.amt .v{display:block;font:400 2.3rem/1.15 var(--disp);animation:pop .4s ease}
+.amt .u{display:block;font-size:.92rem;color:var(--muted);margin-top:.2rem}
+.amt .h{color:var(--muted);font-size:.95rem}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sbar{margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.5rem}
+.sbar p{margin:0;max-width:none;font-weight:500}
+.sbtns{display:flex;gap:.6rem;flex-wrap:wrap}
+@media (prefers-color-scheme:dark){.opt[aria-checked="true"]{background:var(--gold);border-color:var(--gold);color:#10202e}}
 .give-band{background:#07131e;color:#fff;border-top:3px solid var(--gold)}
-.give-band .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+.give-band .wrap{display:block}
+.ghead{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,4rem);align-items:center;margin-bottom:clamp(2rem,5vw,3rem)}
+.gphoto{margin:0;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#0a3358}
+.gphoto img{width:100%;height:100%;object-fit:cover}
+.pill{display:inline-block;background:var(--gold);color:#10202e;font:600 .8rem var(--body);padding:.2rem .75rem;border-radius:999px;margin-bottom:.55rem}
+.slabel{display:block;font-size:.85rem;color:#9fb6c8}
+.give-band .intro{color:#d3dee8;margin:0 0 1.25rem}
+.give-band .scard{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.18);color:#fff}
+.give-band .scard>p,.give-band .amt .u,.give-band .amt .h{color:#b9cad8}
+.give-band .amt{border-top-color:rgba(255,255,255,.18)}
+.give-band .opt{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.25);color:#fff}
+.give-band .opt:hover{border-color:var(--gold)}
+.give-band .opt[aria-checked="true"]{background:var(--gold);border-color:var(--gold);color:#10202e}
+.give-band .sbar{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.05);margin-bottom:1.75rem}
+.give-band .sbar .btn{margin-top:0}
+.give-band .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.give-band .btn.ghost:hover{background:#fff;color:#07131e}
+.give-band .gnote{margin-top:1.25rem}
+.gdetails{scroll-margin-top:90px}
 .give-band .sub{font-size:clamp(1.3rem,2.4vw,1.8rem);color:var(--gold);font-weight:300;margin-bottom:1rem}
 .give-band p{color:#d3dee8}
 .give-band .btn{background:var(--gold);border-color:var(--gold);color:#10202e;margin-top:.5rem}
 .give-band .btn:hover{background:transparent;color:var(--gold)}
-.gdetails{display:grid;grid-template-columns:1fr;border:1px solid rgba(255,255,255,.2);border-radius:20px;overflow:hidden;background:rgba(255,255,255,.04)}
+.gdetails{display:grid;grid-template-columns:1fr 1fr;border:1px solid rgba(255,255,255,.2);border-radius:20px;overflow:hidden;background:rgba(255,255,255,.04)}
 .gcol{padding:1.6rem 1.75rem}
-.gcol+.gcol{border-top:1px solid rgba(255,255,255,.16)}
+.gcol+.gcol{border-inline-start:1px solid rgba(255,255,255,.16)}
 .gcol h3{font-size:1.35rem;margin-bottom:1rem}
 .gcol dl{margin:0}
 .gcol dt{color:#9fb6c8;font-size:.9rem}
@@ -168,6 +204,9 @@ footer p{margin:0;font-size:.95rem}
 
 @media (max-width:860px){
 .menu{display:block}
+.ghead{grid-template-columns:1fr}
+.gdetails{grid-template-columns:1fr}.gcol+.gcol{border-inline-start:0;border-top:1px solid rgba(255,255,255,.16)}
+.sgrid{grid-template-columns:1fr}
 nav{position:absolute;left:0;right:0;top:calc(76px + env(safe-area-inset-top,0px));background:var(--navy);color:#fff;display:none;padding:1rem 1.25rem 1.5rem}
 nav.open{display:block}
 nav ul{flex-direction:column;align-items:flex-start;gap:.6rem}
@@ -186,7 +225,7 @@ footer .facts{grid-template-columns:1fr 1fr}
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
 *{transition:none!important}
-.hvid{display:none}
+.hvid{display:none}.amt .v{animation:none}
 .hero{background-image:url(images/hero-2.jpg)}
 }
 
@@ -305,13 +344,24 @@ nav a.lang{font-family:"Inter",sans-serif}
 
 <section class="give-band" id="give">
 <div class="wrap">
-<div>
+<div class="ghead">
+<div class="gtext">
 <h2>ادعم أكاديمية السعادة</h2>
 <h3 class="sub">اصنع أملاً بدعمك وعطائك</h3>
-<p>يسهم دعمكم الكريم في تمكين أكاديمية السعادة من مواصلة رسالتها في تقديم التعليم الجيد، وخدمة المجتمعات، ومساندة المحتاجين. معاً نصنع الفرص ونبني مجتمعاً أفضل.</p>
+<p>تسهم مساهمتكم الكريمة في أكاديمية السعادة في مساعدة طلابنا على تحقيق أهداف حياتهم، من خلال إتاحة التعليم والتنمية الاجتماعية والسكن ومستقبلٍ أفضل. وبدعمكم تصبحون جزءاً من رحلة تعليمية تجمع بين التعليم العصري والروحي، في ظل أرقى التقاليد والمعارف الإسلامية.</p>
+<p>يأتي إلى أكاديمية السعادة طلاب من خلفيات متنوعة ليتعلموا وينموا ويستعدوا ليكونوا قادة مسؤولين ومساهمين في خدمة المجتمع. ويسهم دعمكم كذلك في التنمية المستدامة للمجتمع. وبما ينشره طلابنا من علم وما يرفعونه من دعاء، يمكن أن تصبح مساهمتكم مصدر أجرٍ دائم يمتد أثره إلى ما بعد هذه الحياة.</p>
 <a class="btn" href="#contact">تواصل معنا بشأن التبرع</a>
 </div>
-<div class="gdetails">
+<figure class="gphoto"><img src="images/support.jpg" alt="طلاب وحرم أكاديمية السعادة" loading="lazy"></figure>
+</div>
+<p class="intro">اختر مشروعاً لترى المبلغ، ثم استخدم البيانات أدناه للتبرع.</p>
+<div class="sgrid">
+<div class="scard" data-pill="لطالب واحد"><h3>تكافل السعادة</h3><p>تغطي جميع نفقات الطالب الواحد: الطعام والسكن والتعليم والرعاية الصحية وغيرها.</p><div class="opts" role="radiogroup" aria-label="تكافل السعادة"><button type="button" class="opt" role="radio" aria-checked="false" data-s="تكافل السعادة" data-l="كفالة عام كاملة" data-a="25,000" data-u="لطالب واحد لمدة عام">كفالة عام كاملة</button><button type="button" class="opt" role="radio" aria-checked="false" data-s="تكافل السعادة" data-l="نصف كفالة لعام" data-a="12,500" data-u="لطالب واحد لمدة عام">نصف كفالة لعام</button><button type="button" class="opt" role="radio" aria-checked="false" data-s="تكافل السعادة" data-l="كفالة شهر" data-a="2,100" data-u="لطالب واحد لمدة شهر">كفالة شهر</button></div><div class="amt" data-h="اختر خياراً لعرض المبلغ" aria-live="polite"><span class="h">اختر خياراً لعرض المبلغ</span></div></div>
+<div class="scard"><h3>إطعام طلاب الدعوة في السعادة</h3><p>وفّر وجبات لطلاب الدعوة في أكاديمية السعادة</p><div class="opts" role="radiogroup" aria-label="إطعام طلاب الدعوة في السعادة"><button type="button" class="opt" role="radio" aria-checked="false" data-s="إطعام طلاب الدعوة في السعادة" data-l="وجبة الإفطار" data-a="2,500" data-u="وجبة الإفطار لجميع الطلاب">وجبة الإفطار</button><button type="button" class="opt" role="radio" aria-checked="false" data-s="إطعام طلاب الدعوة في السعادة" data-l="وجبة الغداء" data-a="4,500" data-u="وجبة الغداء لجميع الطلاب">وجبة الغداء</button><button type="button" class="opt" role="radio" aria-checked="false" data-s="إطعام طلاب الدعوة في السعادة" data-l="الوجبة الخفيفة المسائية والشاي" data-a="1,000" data-u="الوجبة الخفيفة المسائية والشاي">الوجبة الخفيفة المسائية والشاي</button></div><div class="amt" data-h="اختر خياراً لعرض المبلغ" aria-live="polite"><span class="h">اختر خياراً لعرض المبلغ</span></div></div>
+<div class="scard"><h3>رعاية الأيتام والأرامل</h3><p>رعاية الأيتام والأرامل.</p><div class="opts" role="radiogroup" aria-label="رعاية الأيتام والأرامل"><button type="button" class="opt" role="radio" aria-checked="false" data-s="رعاية الأيتام والأرامل" data-l="كفالة فرد واحد" data-a="1,000" data-u="لكل فرد">كفالة فرد واحد</button></div><div class="amt" data-h="اختر خياراً لعرض المبلغ" aria-live="polite"><span class="h">اختر خياراً لعرض المبلغ</span></div></div>
+</div>
+<div class="sbar" data-wa="أرغب في دعم "><div><span class="slabel">اختيارك (ينطبق على جميع المشاريع)</span><p id="stxt" aria-live="polite">لم يتم اختيار مشروع بعد.</p></div><div class="sbtns"><a class="btn" href="#give-details">تبرع عبر البيانات أدناه</a><a class="btn ghost" id="swa" href="https://wa.me/919745458598" rel="noopener">أخبرنا عبر واتساب</a></div></div>
+<div class="gdetails" id="give-details">
 <div class="gcol">
 <h3>تفاصيل الحساب البنكي</h3>
 <dl>
@@ -461,6 +511,15 @@ new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis){go()}else
 lst.addEventListener('mouseenter',stop);lst.addEventListener('focusin',stop);
 lst.addEventListener('mouseleave',function(){if(vis)go()});lst.addEventListener('focusout',function(){if(vis)go()});
 }
+var os=document.querySelectorAll('.opt'),st=document.getElementById('stxt'),sw=document.getElementById('swa'),sb=document.querySelector('.sbar');
+os.forEach(function(o){o.addEventListener('click',function(){
+var mine=o.closest('.scard');
+os.forEach(function(x){x.setAttribute('aria-checked','false');var c=x.closest('.scard');if(c!==mine){var a=c.querySelector('.amt');a.innerHTML='<span class="h">'+a.getAttribute('data-h')+'</span>'}});
+o.setAttribute('aria-checked','true');
+var s=o.dataset;
+mine.querySelector('.amt').innerHTML=(mine.getAttribute('data-pill')?'<span class="pill">'+mine.getAttribute('data-pill')+'</span>':'')+'<span class="v ltr-val">\u20B9'+s.a+'</span><span class="u">'+s.u+'</span>';
+st.textContent=s.s+' \u2014 '+s.l+': \u20B9'+s.a;
+sw.href='https://wa.me/919745458598?text='+encodeURIComponent(sb.getAttribute('data-wa')+s.s+' \u2014 '+s.l+' (\u20B9'+s.a+')')})});
 })();
 </script>
 </body>
