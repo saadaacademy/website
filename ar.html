@@ -100,13 +100,37 @@ html.scrolled .menu{border-color:var(--line)}
 .js .ilist li:not(.in){opacity:0;transform:translateY(18px)}
 
 .ilist .thumb{display:none}
+.sch{display:flex;flex-wrap:wrap;align-items:flex-end;gap:1rem;margin-top:1.1rem}
+.sc{margin:0;width:128px}
+.sc.sm{width:104px}
+.sc img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:10px;background:var(--line)}
+.sc figcaption{font-size:.85rem;line-height:1.4;margin-top:.5rem;font-weight:500}
+.sc small{display:block;color:var(--muted);font-weight:400;font-size:.82rem}
 .preview{position:sticky;top:calc(96px + env(safe-area-inset-top,0px));margin:0;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--navy)}
 .preview .pi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:translateX(28px) scale(1.08);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .preview .pi.show{opacity:1;transform:none}
 .preview figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.5rem 1.25rem 1.1rem;color:#fff;font:400 1.2rem var(--disp);background:linear-gradient(0deg,rgba(6,14,22,.78),transparent)}
 
 .admit{background:var(--navy);color:#fff}
-.admit .wrap{display:flex;flex-wrap:wrap;gap:2rem;align-items:center;justify-content:space-between}
+.admit .wrap{display:block}
+.admit .intro{margin:0 0 1.75rem}
+.atabs{display:flex;flex-wrap:wrap;gap:.6rem}
+.atab{font:500 .98rem var(--body);color:#fff;background:transparent;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:.6rem 1.2rem;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.atab:hover{border-color:var(--gold)}
+.atab[aria-selected="true"]{background:var(--gold);border-color:var(--gold);color:#10202e}
+.apanel{margin-top:1.5rem;max-width:760px;border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:clamp(1.5rem,4vw,2.25rem);background:rgba(255,255,255,.05)}
+.apanel[hidden]{display:none}
+.apanel:not([hidden]){animation:pop .4s ease}
+.apanel h3{font-size:clamp(1.5rem,3vw,2rem);margin:.7rem 0}
+.admit .apanel p{color:#d6e2ec;margin:0 0 1.5rem}
+.apill{display:inline-block;background:var(--gold);color:#10202e;font:600 .8rem var(--body);padding:.2rem .75rem;border-radius:999px}
+.abtns{display:flex;flex-wrap:wrap;gap:.7rem}
+.apanel .sch{margin:-.25rem 0 1.5rem}
+.apanel .sc figcaption{color:#fff}
+.apanel .sc small{color:#b9cad8}
+.apanel .sc img{background:rgba(255,255,255,.12)}
+.admit .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.admit .btn.ghost:hover{background:#fff;color:var(--navy)}
 .admit h2{margin-bottom:.5rem}.admit p{margin:0;color:#d6e2ec}
 .admit .btn{background:#fff;border-color:#fff;color:var(--navy)}
 .admit .btn:hover{background:transparent;color:#fff}
@@ -225,7 +249,7 @@ footer .facts{grid-template-columns:1fr 1fr}
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
 *{transition:none!important}
-.hvid{display:none}.amt .v{animation:none}
+.hvid{display:none}.amt .v,.apanel{animation:none}
 .hero{background-image:url(images/hero-2.jpg)}
 }
 
@@ -321,12 +345,12 @@ nav a.lang{font-family:"Inter",sans-serif}
 <div class="instwrap">
 <ul class="ilist">
 <li class="on" tabindex="0"><img class="thumb" src="images/masjidu-ssaada.jpg" alt="مسجد السعادة" style="object-position:center 45%" loading="lazy"><h3>مسجد السعادة</h3><p>مركز للعبادة والارتقاء الروحي وتآلف المجتمع، يحتضن الصلوات وحلقات العلم الشرعي ويعزز القيم الإسلامية السامية.</p></li>
-<li tabindex="0"><img class="thumb" src="images/dawa-college.jpg" alt="طلاب كلية الدعوة الإسلامية" style="object-position:center 30%" loading="lazy"><h3>كلية الدعوة الإسلامية</h3><p>مؤسسة أكاديمية تُعنى بإعداد علماء راسخين ودعاة مسؤولين من خلال الدراسات الإسلامية الشاملة والتربية الروحية والتأهيل الدعوي.</p></li>
-<li tabindex="0"><img class="thumb" src="images/madrasathu-ssada.jpg" alt="مبنى مدرسة السعادة" style="object-position:center 50%" loading="lazy"><h3>مدرسة السعادة</h3><p>مؤسسة تربوية مخصصة لتنشئة النشء على التربية الإسلامية والقيم الأخلاقية وبناء الشخصية، لإعداد جيل يهتدي بالعلم والإيمان وحسن الخلق.</p></li>
-<li tabindex="0"><img class="thumb" src="images/women-institute.jpg" alt="طالبات في معهد تمكين المرأة" style="object-position:center 30%" loading="lazy"><h3>معهد تمكين المرأة</h3><p>يلتزم بتمكين المرأة عبر التعليم وتنمية المهارات والتطوير الشخصي والوعي المجتمعي، لتكون عنصراً فاعلاً ومستقلاً وواثقاً في بناء المجتمع.</p></li>
-<li tabindex="0"><img class="thumb" src="images/hope-shore.jpg" alt="أطفال يقرأون معاً في مبادرة شاطئ الأمل" style="object-position:center 30%" loading="lazy"><h3>شاطئ الأمل – لرعاية الأيتام والأرامل</h3><p>مبادرة إنسانية تُعنى برعاية الأيتام والأرامل عبر الكفالة التعليمية والمساعدات المالية والدعم الأساسي، بما يضمن لهم حياة كريمة ومستقرة.</p></li>
-<li tabindex="0"><img class="thumb" src="images/vadee-hasan.jpg" alt="معلم يوجه الطلاب في وادي حسن - مركز التميز" style="object-position:center 25%" loading="lazy"><h3>وادي حسن – مركز التميز</h3><p>يركز على التفوق الأكاديمي والتعليم المنهجي والتنمية الشاملة للطلاب، لإعداد متعلمين يحققون أعلى مستويات المعرفة والقيادة.</p></li>
+<li tabindex="0"><img class="thumb" src="images/dawa-college.jpg" alt="طلاب كلية السعادة للدعوة" style="object-position:center 30%" loading="lazy"><h3>كلية السعادة للدعوة</h3><p>مؤسسة أكاديمية تُعنى بإعداد علماء راسخين ودعاة مسؤولين من خلال الدراسات الإسلامية الشاملة والتربية الروحية والتأهيل الدعوي، تحت إرشاد وإشراف الأستاذ <span class="ltr-val">Abdul Azeez Musliyar, Kuruvambalam</span>.</p></li>
+<li tabindex="0"><img class="thumb" src="images/vadee-hasan.jpg" alt="معلم يوجه الطلاب في وادي حسن - مركز التميز" style="object-position:center 25%" loading="lazy"><h3>وادي حسن – مركز التميز</h3><p>يركز على التفوق الأكاديمي والتعليم المنهجي والتنمية الشاملة للطلاب، لإعداد متعلمين يحققون أعلى مستويات المعرفة والقيادة، تحت إرشاد وإشراف الأستاذين <span class="ltr-val">PSK Darimi Edayur</span> و<span class="ltr-val">Unais Kamil Saqafi</span>.</p></li>
 <li tabindex="0"><img class="thumb" src="images/hifz-quran-college.jpg" alt="طلاب ومعلم في كلية تحفيظ القرآن" style="object-position:center 25%" loading="lazy"><h3>كلية تحفيظ القرآن الكريم</h3><p>تُعنى بتوجيه الطلاب نحو حفظ القرآن الكريم وتلاوته وتدبر معانيه وفق أحكام التجويد المتقنة والانضباط والتربية الروحية.</p></li>
+<li tabindex="0"><img class="thumb" src="images/madrasathu-ssada.jpg" alt="مبنى مدرسة السعادة" style="object-position:center 50%" loading="lazy"><h3>مدرسة السعادة</h3><p>مؤسسة تربوية مخصصة لتنشئة النشء على التربية الإسلامية والقيم الأخلاقية وبناء الشخصية، لإعداد جيل يهتدي بالعلم والإيمان وحسن الخلق.</p></li>
+<li tabindex="0"><img class="thumb" src="images/women-institute.jpg" alt="طالبات في مؤسسة تمكين المرأة" style="object-position:center 30%" loading="lazy"><h3>مؤسسة تمكين المرأة</h3><p>يلتزم بتمكين المرأة عبر التعليم وتنمية المهارات والتطوير الشخصي والوعي المجتمعي، لتكون عنصراً فاعلاً ومستقلاً وواثقاً في بناء المجتمع.</p></li>
+<li tabindex="0"><img class="thumb" src="images/hope-shore.jpg" alt="أطفال يقرأون معاً في مبادرة شاطئ الأمل" style="object-position:center 30%" loading="lazy"><h3>شاطئ الأمل – لرعاية الأيتام والأرامل</h3><p>مبادرة إنسانية تُعنى برعاية الأيتام والأرامل عبر الكفالة التعليمية والمساعدات المالية والدعم الأساسي، بما يضمن لهم حياة كريمة ومستقرة.</p></li>
 <li tabindex="0"><img class="thumb" src="images/mmrc.jpg" alt="كتب ومكتبة في مركز محمد مسليار للأبحاث" style="object-position:center 45%" loading="lazy"><h3>مركز محمد مسليار للأبحاث (MMRC)</h3><p>منارة للدراسات العلمية والبحث الأرشيفي والتقصي الفكري، لحفظ التراث وتطوير البحث الرصين في العلوم الإسلامية والاجتماعية.</p></li>
 <li tabindex="0"><img class="thumb" src="images/santhwanam-care.jpg" alt="الرعاية الإنسانية في مركز سانثوانام للرعاية" style="object-position:center 40%" loading="lazy"><h3>مركز سانثوانام للرعاية</h3><p>مبادرة رعاية إنسانية رحيمة تقدم المساندة والإغاثة والرعاية الحانية للأفراد والأسر ممن يواجهون المرض أو الشدائد أو الحاجة.</p></li>
 </ul>
@@ -337,8 +361,13 @@ nav a.lang{font-family:"Inter",sans-serif}
 
 <section class="admit" id="admission">
 <div class="wrap">
-<div><h2>القبول والتسجيل</h2><p>هل ترغب في الالتحاق بإحدى مؤسساتنا؟ تواصل معنا وسنرشدك في جميع خطوات التسجيل.</p></div>
-<a class="btn" href="#contact">استفسر عن القبول</a>
+<h2>القبول والتسجيل</h2>
+<p class="intro">هل ترغب في الالتحاق بإحدى مؤسساتنا؟ القبول مفتوح في المؤسسات الأربع أدناه. اختر إحداها للاستفسار.</p>
+<div class="atabs" role="tablist" aria-label="المؤسسات المفتوحة للقبول"><button type="button" role="tab" class="atab" id="at1" aria-selected="true" aria-controls="ap1">كلية السعادة للدعوة</button><button type="button" role="tab" class="atab" id="at2" aria-selected="false" aria-controls="ap2">كلية تحفيظ القرآن الكريم</button><button type="button" role="tab" class="atab" id="at3" aria-selected="false" aria-controls="ap3">وادي حسن – مركز التميز</button><button type="button" role="tab" class="atab" id="at4" aria-selected="false" aria-controls="ap4">مدرسة السعادة</button></div>
+<div class="apanel" role="tabpanel" id="ap1" aria-labelledby="at1"><span class="apill">القبول مفتوح</span><h3>كلية السعادة للدعوة</h3><p>مؤسسة أكاديمية تُعنى بإعداد علماء راسخين ودعاة مسؤولين من خلال الدراسات الإسلامية الشاملة والتربية الروحية والتأهيل الدعوي، تحت إرشاد وإشراف الأستاذ <span class="ltr-val">Abdul Azeez Musliyar, Kuruvambalam</span>.</p><div class="sch"><figure class="sc"><img src="images/abdul-azeez-musliyar.jpg" alt="الأستاذ Abdul Azeez Musliyar, Kuruvambalam" loading="lazy"><figcaption>الأستاذ <span class="ltr-val">Abdul Azeez Musliyar</span><small><span class="ltr-val">Kuruvambalam</span></small></figcaption></figure></div><div class="abtns"><a class="btn" href="https://wa.me/919745458598?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%82%D8%A8%D9%88%D9%84%20%D9%81%D9%8A%20%D9%83%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B3%D8%B9%D8%A7%D8%AF%D8%A9%20%D9%84%D9%84%D8%AF%D8%B9%D9%88%D8%A9%D8%8C%20%D8%A3%D8%B1%D8%AC%D9%88%20%D8%AA%D8%B2%D9%88%D9%8A%D8%AF%D9%8A%20%D8%A8%D9%85%D8%B2%D9%8A%D8%AF%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA%D8%8C%20%D8%B4%D9%83%D8%B1%D8%A7%D9%8B%20%D9%84%D9%83%D9%85." rel="noopener">استفسر عبر واتساب</a><a class="btn ghost" href="tel:+919745458598">اتصل بنا</a></div></div>
+<div class="apanel" role="tabpanel" id="ap2" aria-labelledby="at2" hidden><span class="apill">القبول مفتوح</span><h3>كلية تحفيظ القرآن الكريم</h3><p>تُعنى بتوجيه الطلاب نحو حفظ القرآن الكريم وتلاوته وتدبر معانيه وفق أحكام التجويد المتقنة والانضباط والتربية الروحية.</p><div class="abtns"><a class="btn" href="https://wa.me/919745458598?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%82%D8%A8%D9%88%D9%84%20%D9%81%D9%8A%20%D9%83%D9%84%D9%8A%D8%A9%20%D8%AA%D8%AD%D9%81%D9%8A%D8%B8%20%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85%D8%8C%20%D8%A3%D8%B1%D8%AC%D9%88%20%D8%AA%D8%B2%D9%88%D9%8A%D8%AF%D9%8A%20%D8%A8%D9%85%D8%B2%D9%8A%D8%AF%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA%D8%8C%20%D8%B4%D9%83%D8%B1%D8%A7%D9%8B%20%D9%84%D9%83%D9%85." rel="noopener">استفسر عبر واتساب</a><a class="btn ghost" href="tel:+919745458598">اتصل بنا</a></div></div>
+<div class="apanel" role="tabpanel" id="ap3" aria-labelledby="at3" hidden><span class="apill">القبول مفتوح</span><h3>وادي حسن – مركز التميز</h3><p>يركز على التفوق الأكاديمي والتعليم المنهجي والتنمية الشاملة للطلاب، لإعداد متعلمين يحققون أعلى مستويات المعرفة والقيادة، تحت إرشاد وإشراف الأستاذين <span class="ltr-val">PSK Darimi Edayur</span> و<span class="ltr-val">Unais Kamil Saqafi</span>.</p><div class="sch"><figure class="sc"><img src="images/psk-darimi-edayur.jpg" alt="الأستاذ PSK Darimi Edayur" loading="lazy"><figcaption>الأستاذ <span class="ltr-val">PSK Darimi Edayur</span></figcaption></figure><figure class="sc sm"><img src="images/unais-kamil-saqafi.jpg" alt="الأستاذ Unais Kamil Saqafi" loading="lazy"><figcaption>الأستاذ <span class="ltr-val">Unais Kamil Saqafi</span></figcaption></figure></div><div class="abtns"><a class="btn" href="https://wa.me/919745458598?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%82%D8%A8%D9%88%D9%84%20%D9%81%D9%8A%20%D9%88%D8%A7%D8%AF%D9%8A%20%D8%AD%D8%B3%D9%86%20%E2%80%93%20%D9%85%D8%B1%D9%83%D8%B2%20%D8%A7%D9%84%D8%AA%D9%85%D9%8A%D8%B2%D8%8C%20%D8%A3%D8%B1%D8%AC%D9%88%20%D8%AA%D8%B2%D9%88%D9%8A%D8%AF%D9%8A%20%D8%A8%D9%85%D8%B2%D9%8A%D8%AF%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA%D8%8C%20%D8%B4%D9%83%D8%B1%D8%A7%D9%8B%20%D9%84%D9%83%D9%85." rel="noopener">استفسر عبر واتساب</a><a class="btn ghost" href="tel:+919745458598">اتصل بنا</a></div></div>
+<div class="apanel" role="tabpanel" id="ap4" aria-labelledby="at4" hidden><span class="apill">القبول مفتوح</span><h3>مدرسة السعادة</h3><p>مؤسسة تربوية مخصصة لتنشئة النشء على التربية الإسلامية والقيم الأخلاقية وبناء الشخصية، لإعداد جيل يهتدي بالعلم والإيمان وحسن الخلق.</p><div class="abtns"><a class="btn" href="https://wa.me/919745458598?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%82%D8%A8%D9%88%D9%84%20%D9%81%D9%8A%20%D9%85%D8%AF%D8%B1%D8%B3%D8%A9%20%D8%A7%D9%84%D8%B3%D8%B9%D8%A7%D8%AF%D8%A9%D8%8C%20%D8%A3%D8%B1%D8%AC%D9%88%20%D8%AA%D8%B2%D9%88%D9%8A%D8%AF%D9%8A%20%D8%A8%D9%85%D8%B2%D9%8A%D8%AF%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA%D8%8C%20%D8%B4%D9%83%D8%B1%D8%A7%D9%8B%20%D9%84%D9%83%D9%85." rel="noopener">استفسر عبر واتساب</a><a class="btn ghost" href="tel:+919745458598">اتصل بنا</a></div></div>
 </div>
 </section>
 
@@ -520,6 +549,12 @@ var s=o.dataset;
 mine.querySelector('.amt').innerHTML=(mine.getAttribute('data-pill')?'<span class="pill">'+mine.getAttribute('data-pill')+'</span>':'')+'<span class="v ltr-val">\u20B9'+s.a+'</span><span class="u">'+s.u+'</span>';
 st.textContent=s.s+' \u2014 '+s.l+': \u20B9'+s.a;
 sw.href='https://wa.me/919745458598?text='+encodeURIComponent(sb.getAttribute('data-wa')+s.s+' \u2014 '+s.l+' (\u20B9'+s.a+')')})});
+var at=document.querySelectorAll('.atab'),ap=document.querySelectorAll('.apanel');
+function sel(i,f){at.forEach(function(t,j){t.setAttribute('aria-selected',j===i?'true':'false');t.tabIndex=j===i?0:-1;ap[j].hidden=j!==i});if(f)at[i].focus()}
+at.forEach(function(t,i){t.addEventListener('click',function(){sel(i)});
+t.addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();
+var d=(e.key==='ArrowRight'?1:-1)*(d_rtl?-1:1);sel((i+d+at.length)%at.length,true)})});
+var d_rtl=document.documentElement.dir==='rtl';sel(0);
 })();
 </script>
 </body>
