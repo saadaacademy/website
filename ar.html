@@ -6,193 +6,206 @@
 <title>أكاديمية السعادة | نجاح في الدنيا والآخرة</title>
 <meta name="description" content="أكاديمية السعادة هي مجموعة مؤسسات تعليمية وخيرية في مالابورام، كيرالا، تسعى لبناء جيل مسؤول أخلاقياً ودعم الفقراء والمحتاجين عبر التعليم العالي والمبادرات الإنسانية.">
 <link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Malayalam:wght@400;600&display=swap">
 <style>
-:root{--bg:#fbfcfa;--ink:#16222d;--muted:#51606d;--line:#d9e1e6;--tint:#eef5fa;--navy:#0a3358;--blue:#0b6fbf;--green:#2db34a;--lime:#8dc63f;
---serif:"Cairo","Noto Sans Malayalam",system-ui,-apple-system,"Segoe UI",sans-serif;--sans:"Cairo","Noto Sans Malayalam","Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;
-box-sizing:border-box;padding-top:0;padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1821;--ink:#e8eef2;--muted:#a3b2bd;--line:#26384a;--tint:#112535;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0d1821;--ink:#e8eef2;--muted:#a3b2bd;--line:#26384a;--tint:#112535;color-scheme:dark}
-html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+:root{--bg:#faf8f3;--ink:#0e1a24;--muted:#55636f;--line:#ded8cb;--tint:#f1ede2;--navy:#0a3358;--green:#1f9d55;--gold:#c9a24b;--hdr:rgba(250,248,243,.92);
+--disp:"Fraunces","Noto Sans Malayalam",Georgia,serif;--body:"Inter","Noto Sans Malayalam",system-ui,-apple-system,"Segoe UI",sans-serif;
+box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1620;--ink:#ecf0f2;--muted:#a5b3bd;--line:#24364a;--tint:#112231;--hdr:rgba(12,22,32,.92);color-scheme:dark}
+.logo-dark{display:none!important}.logo-light{display:block!important}}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
 *,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.75 var(--sans)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:transparent;z-index:20}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.7 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;transition:background-color .3s}
+html.scrolled body::before{background:var(--hdr)}
 img{max-width:100%;display:block}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
-.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
-h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.25;margin:0}
-h2{font-size:clamp(1.85rem,4.2vw,2.6rem);margin-bottom:1rem}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--disp);margin:0;font-weight:400;line-height:1.1;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,5vw,3.4rem);margin-bottom:1.25rem}
 p{margin:0 0 1rem;max-width:62ch}
+section{padding:clamp(4rem,9vw,7.5rem) 0}
+.btn{display:inline-block;text-decoration:none;font-weight:500;padding:.85rem 1.7rem;border-radius:999px;border:1.5px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;font:500 1rem var(--body);transition:background-color .2s,color .2s,border-color .2s}
+.btn:hover{background:transparent;color:var(--navy)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+@media (prefers-color-scheme:dark){.btn{background:var(--gold);border-color:var(--gold);color:#10202e}.btn:hover{background:transparent;color:var(--gold)}}
 
-header{position:fixed;top:0;left:0;right:0;z-index:10;padding-top:env(safe-area-inset-top,0px);background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0));color:#fff;transition:background-color .25s,box-shadow .25s,color .25s}
-body::before{transition:background-color .25s,box-shadow .25s,color .25s}
-.bar{display:flex;align-items:center;justify-content:space-between;height:72px}
-.brand img{height:44px;width:auto}
-nav ul{display:flex;align-items:center;gap:1.4rem;list-style:none;margin:0;padding:0}
-nav a{text-decoration:none;font-weight:500;padding:.45rem 0;border-bottom:2px solid transparent}
-nav a:hover{border-bottom-color:var(--lime)}
-nav a.give{background:var(--green);color:#06210f;padding:.45rem 1.1rem;border-radius:999px;border:0;font-weight:600}
-nav a.lang-switch{border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:.3rem .85rem;font-size:.88rem;font-family:"Roboto",sans-serif}
-nav a.lang-switch:hover{background:rgba(255,255,255,.15);border-bottom-color:rgba(255,255,255,.55)}
-.menu{display:none;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;padding:.45rem .8rem;font:inherit}
+header{position:fixed;inset:0 0 auto;z-index:10;padding-top:env(safe-area-inset-top,0px);color:#fff;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent);transition:background-color .3s,color .3s,box-shadow .3s}
+.bar{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand img{height:42px;width:auto}
+nav ul{display:flex;align-items:center;gap:1.7rem;list-style:none;margin:0;padding:0}
+nav a,.dd-btn{text-decoration:none;font-size:.97rem;padding:.4rem 0;border-bottom:1.5px solid transparent}
+nav a:hover,.dd-btn:hover,.dd.open .dd-btn{border-bottom-color:var(--gold)}
+nav a.give{background:var(--gold);color:#10202e;padding:.5rem 1.2rem;border-radius:999px;font-weight:600;border:0}
+nav a.lang{border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:.25rem .85rem;font-size:.9rem}
+.menu{display:none;background:none;border:1px solid rgba(255,255,255,.5);color:inherit;border-radius:999px;padding:.45rem 1rem;font:inherit}
 .logo-dark{display:none}
-html.scrolled .logo-dark{display:block}
-html.scrolled .logo-light{display:none}
-html.scrolled header{background:#fff;color:#16222d;box-shadow:0 1px 14px rgba(0,0,0,.14)}
-html.scrolled body::before{background:#fff}
-html.scrolled nav a:hover{border-bottom-color:var(--blue)}
-html.scrolled nav a.lang-switch{border-color:var(--line);color:var(--ink)}
-html.scrolled nav a.lang-switch:hover{background:var(--tint);border-bottom-color:var(--line)}
-html.scrolled .menu{color:#16222d;border-color:rgba(0,0,0,.35)}
-html.scrolled nav{background:#fff}
-@media (min-width:860px){html.scrolled nav{background:transparent}}
+html.scrolled header{background:var(--hdr);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+html.scrolled .logo-dark{display:block}html.scrolled .logo-light{display:none}
+html.scrolled nav a.lang{border-color:var(--line)}
+html.scrolled .menu{border-color:var(--line)}
+.dd{position:relative}
+.dd-btn{background:none;border:0;border-bottom:1.5px solid transparent;color:inherit;font:inherit;font-size:.97rem;cursor:pointer;display:inline-flex;gap:.35rem}
+.dd-menu{display:none;position:absolute;top:calc(100% + .5rem);left:50%;transform:translateX(-50%);min-width:210px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 36px rgba(0,0,0,.18);padding:.4rem;z-index:30}
+.dd.open .dd-menu{display:block}
+.dd-menu a{display:block;padding:.65rem 1rem;border:0;border-radius:9px;white-space:nowrap}
+.dd-menu a:hover{background:var(--tint)}
 
-.nav-dd{position:relative}
-.nav-dd-btn{display:inline-flex;align-items:center;gap:.35rem;background:none;border:0;border-bottom:2px solid transparent;padding:.45rem 0;color:inherit;font:inherit;font-weight:500;cursor:pointer}
-.nav-dd-btn:hover,.nav-dd.open .nav-dd-btn{border-bottom-color:var(--lime)}
-html.scrolled .nav-dd-btn:hover,html.scrolled .nav-dd.open .nav-dd-btn{border-bottom-color:var(--blue)}
-.nav-dd-chev{font-size:.75rem;transition:transform .2s ease}
-.nav-dd.open .nav-dd-chev{transform:rotate(180deg)}
-.nav-dd-menu{display:none;position:absolute;top:calc(100% + .45rem);right:50%;transform:translateX(50%);min-width:210px;background:#fff;color:#16222d;border-top:3px solid var(--blue);border-radius:4px;box-shadow:0 12px 28px rgba(0,0,0,.18);padding:.35rem 0;z-index:30;text-align:right}
-.nav-dd.open .nav-dd-menu{display:block}
-.nav-dd-menu a{display:block;padding:.7rem 1.15rem;border:0!important;font-size:.96rem;color:#16222d;white-space:nowrap}
-.nav-dd-menu a + a{border-top:1px solid #eef2f6!important}
-.nav-dd-menu a:hover{background:#f3f7fa;color:var(--blue)}
-
-.hero{background:#000;color:#fff;min-height:clamp(540px,85vh,780px);position:relative;padding:calc(clamp(4rem,12vw,8rem) + 72px + env(safe-area-inset-top,0px)) 0 clamp(7rem,14vw,10rem)}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.7),rgba(0,0,0,.4) 55%,rgba(0,0,0,.75))}
+.hero{position:relative;background:#000 center/cover;color:#fff;min-height:100svh;display:flex;align-items:flex-end;padding:calc(120px + env(safe-area-inset-top,0px)) 0 clamp(3rem,8vw,6rem);overflow:hidden}
+.hvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,14,22,.55),rgba(6,14,22,.25) 40%,rgba(6,14,22,.88))}
 .hero .wrap{position:relative;z-index:2}
-.hero h1{font-size:clamp(2.4rem,7vw,4.6rem);max-width:16ch;font-weight:600;line-height:1.25;margin-bottom:2rem}
-.btns{display:flex;flex-wrap:wrap;gap:.9rem}
-.btn{display:inline-block;text-decoration:none;font-weight:600;padding:.85rem 1.6rem;border-radius:999px;border:2px solid transparent}
-.btn.solid{background:#000;color:#fff}
-.btn.solid:hover{background:#222}
-.wavefill{fill:var(--bg)}
-.wave{z-index:2;position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(60px,10vw,120px)}
+.hero h1{font-size:clamp(3.2rem,11vw,8.5rem);font-weight:300;line-height:1;max-width:11ch;margin-bottom:2rem;text-wrap:balance}
+.hero .btn{background:#fff;border-color:#fff;color:var(--navy)}
+.hero .btn:hover{background:transparent;color:#fff}
 
-section{padding:clamp(3.5rem,8vw,6rem) 0}
-.about{display:block;text-align:center}
-.about h2{max-width:none;font-size:clamp(1.5rem,4.4vw,2.45rem);margin:0 auto 1rem;text-wrap:balance}
-.about .lead{font-family:var(--serif);font-size:clamp(1.1rem,1.9vw,1.4rem);line-height:1.65;max-width:48ch;margin:0 auto;text-wrap:balance}
-dl{margin:0;padding-right:1.5rem;border-right:4px solid;border-image:linear-gradient(var(--blue),var(--lime)) 1}
-dt{font-size:.95rem;color:var(--muted)}
-dd{margin:0 0 1.1rem;font-weight:600;font-size:1.1rem}
+.about .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+.about h2{margin:0}
+.lead{font-family:var(--disp);font-size:clamp(1.25rem,2.2vw,1.65rem);line-height:1.5;font-weight:300;margin:.4rem 0 0}
 
-.msgsec{padding-bottom:1rem}
-.messages-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;align-items:start}
-.message-card{min-width:0;background:var(--tint);border:1px solid var(--line);border-radius:20px;padding:clamp(1.25rem,3vw,2rem);box-shadow:0 12px 32px rgba(10,51,88,.08);position:relative;overflow:hidden}
-.message-card::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--blue),var(--green),var(--lime))}
-.message-card h2{font-size:clamp(1.45rem,2.4vw,1.9rem);margin-bottom:1rem}
-.portrait{display:block;width:100%;max-width:220px;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:14px;margin-top:1.25rem}
-.sig{font-weight:700;margin-top:1rem}.sig span{display:block;color:var(--muted);font-weight:400;font-size:.95rem}
-.message-card .body p{font-size:1.02rem;max-width:none}
-.message-card .body p:first-child{font-family:var(--serif);font-size:1.12rem;line-height:1.65;font-weight:500}
+.msgsec{background:var(--tint)}
+.msg{display:grid;grid-template-columns:minmax(200px,270px) 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:start;background:var(--bg);border-radius:24px;padding:clamp(1.5rem,4vw,3rem);box-shadow:0 1px 0 var(--line)}
+.msg+.msg{margin-top:1.75rem}
+.msg:nth-child(even){grid-template-columns:1fr minmax(200px,270px)}
+.msg:nth-child(even) figure{order:2}
+.msg figure{margin:0}
+.portrait{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:999px 999px 6px 6px;background:var(--line)}
+.sig{font-weight:600;margin:1.1rem 0 0;line-height:1.4}.sig span{display:block;color:var(--muted);font-weight:400;font-size:.95rem}
+.msg h2{font-size:clamp(1.45rem,2.6vw,2rem)}
+.msg .body p:not(.first){font-size:.98rem}
+.msg .first{font-family:var(--disp);font-size:clamp(1.1rem,1.7vw,1.3rem);line-height:1.5;font-weight:300;max-width:none}
 .msg-more[hidden]{display:none}
-.msg-tab{display:inline-flex;align-items:center;gap:.4rem;margin-top:.35rem;padding:.45rem 1.05rem;border-radius:999px;border:1.5px solid var(--blue);background:transparent;color:var(--blue);font:600 .9rem var(--sans);cursor:pointer;transition:background-color .15s,color .15s}
-.msg-tab:hover{background:var(--blue);color:#fff}
+.msg-tab{background:none;border:0;border-bottom:1.5px solid var(--gold);padding:.2rem 0;color:var(--ink);font:500 1rem var(--body);cursor:pointer}
 
-.inst{background:var(--tint)}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:2rem}
-.card,.card:nth-child(n+4){grid-column:auto;min-width:0;aspect-ratio:4/3;position:relative;overflow:hidden;border-radius:12px;cursor:pointer;background:#0a3358;box-shadow:0 8px 22px rgba(10,51,88,.12)}
-.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
-.card:hover img,.card:focus-within img,.card.open img{transform:scale(1.04)}
+.instwrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:start;margin-top:2.5rem}
+.ilist{list-style:none;margin:0;padding:0}
+.ilist li{border-top:1px solid var(--line);padding:1.5rem 0 1.5rem 1.25rem;position:relative;cursor:pointer;transition:opacity .5s,transform .5s}
+.ilist li:last-child{border-bottom:1px solid var(--line)}
+.ilist li::before{content:"";position:absolute;left:0;top:1.6rem;bottom:1.6rem;width:3px;background:var(--gold);transform:scaleY(0);transition:transform .25s}
+.ilist li.on::before{transform:scaleY(1)}
+.ilist:hover li:not(.on){opacity:.55}
+.ilist h3{font-size:clamp(1.35rem,2.4vw,1.8rem);margin-bottom:.7rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:transform .35s}
+.ilist h3::after{content:"→";font:400 1.3rem var(--body);color:var(--gold);opacity:0;transform:translateX(-10px);transition:opacity .3s,transform .3s}
+.ilist li.on h3{transform:translateX(8px)}
+.ilist li.on h3::after{opacity:1;transform:none}
+.ilist p{margin:0;padding-top:.9rem;position:relative;color:var(--muted);font-size:1rem;transition:color .3s}
+.ilist p::before,.ilist p::after{content:"";position:absolute;top:0;left:0;width:100%;height:1px;background:var(--line)}
+.ilist p::after{height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .55s ease}
+.ilist li.on p{color:var(--ink)}
+.ilist li.on p::after{transform:scaleX(1)}
+.js .ilist li:not(.in){opacity:0;transform:translateY(18px)}
 
-.card h3{position:absolute;inset:0;z-index:4;margin:0;padding:0;background:none;pointer-events:none;display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
-.card .ttl{display:block;width:100%;max-width:100%;min-width:0;margin:0;border:0;padding:1rem 1.25rem;text-align:right;font:700 clamp(.95rem,1.45vw,1.1rem)/1.3 var(--serif);color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.55);background:linear-gradient(0deg,rgba(10,51,88,.82) 0%,rgba(10,51,88,.16) 55%,rgba(0,0,0,0) 100%);cursor:pointer;pointer-events:auto;overflow-wrap:break-word;transition:background .25s ease}
-.card:hover .ttl,.card:focus-within .ttl,.card.open .ttl{background:none}
-.card .ttl::before{content:"";display:block;width:96px;height:3.5px;margin-bottom:.75rem;background:#fff;border-radius:2px;transform:scaleX(0);transform-origin:right center;transition:transform .3s ease}
-.card:hover .ttl::before,.card:focus-within .ttl::before,.card.open .ttl::before{transform:scaleX(1)}
-.card .ttl:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.ilist .thumb{display:none}
+.preview{position:sticky;top:calc(96px + env(safe-area-inset-top,0px));margin:0;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--navy)}
+.preview .pi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:translateX(28px) scale(1.08);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.preview .pi.show{opacity:1;transform:none}
+.preview figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.5rem 1.25rem 1.1rem;color:#fff;font:400 1.2rem var(--disp);background:linear-gradient(0deg,rgba(6,14,22,.78),transparent)}
 
-.card .desc{position:absolute;inset:0;z-index:2;margin:0;padding:1.25rem 1.25rem 5.5rem;max-width:none;overflow:auto;background:rgba(11,111,191,.76);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);font-size:.93rem;line-height:1.58;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease,visibility .28s ease}
-.card.card-2line .desc{padding-bottom:6.9rem}
-.card:hover .desc,.card:focus-within .desc,.card.open .desc{opacity:1;visibility:visible;transform:none}
-
+.admit{background:var(--navy);color:#fff}
 .admit .wrap{display:flex;flex-wrap:wrap;gap:2rem;align-items:center;justify-content:space-between}
-.admit .btn{background:var(--blue);color:#fff}
-.admit .btn:hover{background:var(--navy)}
+.admit h2{margin-bottom:.5rem}.admit p{margin:0;color:#d6e2ec}
+.admit .btn{background:#fff;border-color:#fff;color:var(--navy)}
+.admit .btn:hover{background:transparent;color:#fff}
 
-.give-band{background:radial-gradient(circle at 15% 20%,rgba(11,111,191,.28),transparent 45%),linear-gradient(135deg,#061829,#0a3358);color:#fff;border-top:3px solid var(--lime)}
-.give-band .wrap{display:grid;gap:1.5rem;grid-template-columns:1.5fr 1fr;align-items:center}
-.give-band .sub{font-family:var(--serif);font-weight:600;font-size:clamp(1.2rem,2.4vw,1.55rem);margin:0 0 .75rem;color:#9be15d}
-.give-band p{font-size:1.1rem}
-.give-band .btn{background:#fff;color:#0a3358;justify-self:start}
+.give-band{background:#07131e;color:#fff;border-top:3px solid var(--gold)}
+.give-band .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+.give-band .sub{font-size:clamp(1.3rem,2.4vw,1.8rem);color:var(--gold);font-weight:300;margin-bottom:1rem}
+.give-band p{color:#d3dee8}
+.give-band .btn{background:var(--gold);border-color:var(--gold);color:#10202e;margin-top:.5rem}
+.give-band .btn:hover{background:transparent;color:var(--gold)}
+.gdetails{display:grid;grid-template-columns:1fr;border:1px solid rgba(255,255,255,.2);border-radius:20px;overflow:hidden;background:rgba(255,255,255,.04)}
+.gcol{padding:1.6rem 1.75rem}
+.gcol+.gcol{border-top:1px solid rgba(255,255,255,.16)}
+.gcol h3{font-size:1.35rem;margin-bottom:1rem}
+.gcol dl{margin:0}
+.gcol dt{color:#9fb6c8;font-size:.9rem}
+.gcol dd{margin:0 0 .8rem;font-weight:500;display:flex;gap:.75rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.gcol dd:last-child{margin-bottom:0}
+.cp{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:.15rem .8rem;font:500 .82rem var(--body);cursor:pointer}
+.cp:hover{background:#fff;color:#07131e}
+.gpay-badge{display:inline-flex;background:#fff;border-radius:12px;padding:.5rem .9rem;margin-bottom:1rem}
+.gpay-badge img{height:32px;width:auto}
+.qr-slot{margin-top:1rem;width:132px;aspect-ratio:1;border:1.5px dashed rgba(255,255,255,.55);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:.9rem;line-height:1.35}
+.qr-slot span{font-size:.78rem;opacity:.8}
+.gnote{grid-column:1/-1;font-size:.95rem;opacity:.85;max-width:none;margin:0}
 
-.gdetails{grid-column:1/-1;max-width:860px;width:100%;margin-inline:auto;display:grid;grid-template-columns:1.15fr 1fr;background:rgba(3,9,16,.78);border:1px solid rgba(255,255,255,.18);border-radius:16px;box-shadow:0 18px 42px rgba(0,0,0,.45);overflow:hidden}
-.gcol{padding:1.5rem 1.75rem}
-.gcol-bank{border-left:1px solid rgba(255,255,255,.16)}
-.gcol h3{font-size:1.28rem;margin-bottom:1rem}
-.gcol dl{border:0;border-image:none;padding:0;margin:0}
-.gcol dt{color:#d9ecf7}
-.gcol dd{font-weight:500;margin-bottom:.7rem}
-.gcol dl dd:last-child{margin-bottom:0}
-.ltr-val{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"Roboto",sans-serif}
-.gpay-badge{display:inline-flex;align-items:center;justify-content:center;background:#fff;border-radius:12px;padding:.55rem .95rem;margin-bottom:.85rem;box-shadow:0 6px 18px rgba(0,0,0,.14)}
-.gpay-badge img{height:34px;width:auto}
-.qr-slot{margin-top:1rem;width:136px;aspect-ratio:1/1;border:2px dashed rgba(255,255,255,.65);border-radius:12px;background:rgba(255,255,255,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:.88rem;line-height:1.4;color:#fff}
-.qr-slot span{font-size:.78rem;opacity:.85;margin-top:.15rem}
-.qr-slot img{width:100%;height:100%;object-fit:contain;border-radius:10px}
-.gnote{grid-column:1/-1;margin:0;font-size:.95rem!important;opacity:.9;max-width:none;text-align:center}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(150px,17vw);gap:.75rem;margin-top:2rem}
+.gal a{display:block;overflow:hidden;border-radius:8px}
+.gal a:first-child{grid-column:span 2;grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gal a:hover img{transform:scale(1.04)}
+.galmore{margin-top:1.75rem}
+.yt-strip{margin-top:4rem;padding-top:2.5rem;border-top:1px solid var(--line)}
+.yt-strip h3{font-size:1.6rem;margin-bottom:1.25rem}
+.yt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+.yt-card{text-decoration:none;display:block}
+.yt-card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+.yt-card span{display:block;padding-top:.7rem;font-weight:500;font-size:.98rem;line-height:1.45}
+.yt-card:hover span{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
 
-.gal{display:grid;grid-template-columns:repeat(5,1fr);gap:.75rem;margin-top:1.5rem}
-.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block}
-.galmore{margin:1.75rem 0 0}.galmore .btn{background:#000;color:#fff}.galmore .btn:hover{background:#222}
-
-.yt-strip{margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--line)}
-.yt-strip h3{font-size:1.35rem;margin-bottom:1rem}
-.yt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
-.yt-card{display:flex;flex-direction:column;text-decoration:none;background:var(--tint);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.yt-card img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.yt-card span{padding:.8rem 1rem;font-weight:600;font-size:.95rem}
-
-.ccard{background:var(--tint);border:1px solid var(--line);border-radius:20px;padding:clamp(1.5rem,4vw,2.5rem);margin-top:1.5rem}
-.contact .cinfo{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem 2.5rem;margin:0;padding:0;border:0;border-image:none}
-.cinfo dd{margin:0;font-weight:600;font-size:1.05rem}
-.contact dl a{text-decoration:none;border-bottom:1px solid var(--blue)}
-.contact .cbtns{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:1.75rem;padding-top:1.5rem;border-top:1px solid var(--line)}
-.contact .btn{border-color:var(--blue);color:var(--blue);background:transparent}
-.contact .btn:hover{background:var(--blue);color:#fff}
-.contact .cbtns .btn{padding:.4rem 1.05rem;font-size:.9rem;font-weight:600;border-width:1.5px;transition:background-color .15s,color .15s}
-.contact .cbtns .btn-icon{display:inline-flex;align-items:center;gap:.45rem}
-.btn-icon svg{width:16px;height:16px;flex:0 0 auto}
+.contact{background:var(--tint)}
+.cinfo{display:grid;grid-template-columns:repeat(2,1fr);gap:1.75rem 3rem;margin:2rem 0}
+.cinfo dt{color:var(--muted);font-size:.92rem}
+.cinfo dd{margin:0;font-family:var(--disp);font-size:1.3rem;line-height:1.35}
+.cinfo a{text-decoration:none;border-bottom:1.5px solid var(--gold)}
+.cbtns{display:flex;flex-wrap:wrap;gap:.7rem;padding-top:1.75rem;border-top:1px solid var(--line)}
+.cbtns .btn{padding:.55rem 1.3rem;font-size:.95rem}
 
 .legal{display:none;background:var(--tint)}.legal:target{display:block}
-.legal h3{font-size:1.2rem;margin:1.5rem 0 .3rem}.legal p{max-width:70ch}
+.legal h3{font-size:1.3rem;margin:1.75rem 0 .3rem}.legal p{max-width:70ch}
 
-footer{background:#000;color:#cfe0ee;padding:2.5rem 0}
-footer .wrap{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between;align-items:center}
-footer img{height:48px;width:auto}
+footer{background:#050c13;color:#cfdbe5;padding:3rem 0 2.5rem}
+footer .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;padding-bottom:2rem;margin-bottom:2rem;border-bottom:1px solid rgba(255,255,255,.16);color:#fff;font-weight:500}
+footer .facts span{display:block;font-size:.9rem;font-weight:400;color:#8fa7b9;margin-bottom:.2rem}
+footer .row{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between;align-items:center}
+footer img{height:46px;width:auto}
 footer p{margin:0;font-size:.95rem}
-footer .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;align-items:start;padding-bottom:2rem;margin-bottom:2rem;border-bottom:1px solid rgba(255,255,255,.18);color:#fff;font-weight:600}
-footer .facts span{display:block;font-size:.9rem;font-weight:400;color:#9fb6c8;margin-bottom:.15rem}
-footer .flinks{display:flex;gap:1.25rem}footer .flinks a{color:#cfe0ee}
-
-.hvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
-.hfade{position:absolute;inset:0;z-index:1;background:#000;opacity:0;pointer-events:none;transition:opacity .55s ease}.hfade.on{opacity:1}
+.flinks{display:flex;gap:1.25rem}.flinks a{color:#cfdbe5}
 
 @media (max-width:860px){
 .menu{display:block}
-nav{position:absolute;left:0;right:0;top:calc(72px + env(safe-area-inset-top,0px));background:var(--navy);display:none;padding:1rem 1.25rem 1.5rem;border-top:1px solid rgba(255,255,255,.15)}
+nav{position:absolute;left:0;right:0;top:calc(76px + env(safe-area-inset-top,0px));background:var(--navy);color:#fff;display:none;padding:1rem 1.25rem 1.5rem}
 nav.open{display:block}
-nav ul{flex-direction:column;align-items:flex-start;gap:.65rem}
-nav a{display:inline-block}
-.nav-dd-menu{position:static;transform:none;min-width:0;margin-top:.35rem;background:rgba(255,255,255,.08);color:#fff;box-shadow:none;border-top:2px solid var(--lime)}
-.nav-dd-menu a{color:#fff;padding:.55rem .9rem}
-.nav-dd-menu a + a{border-top-color:rgba(255,255,255,.14)!important}
-.nav-dd-menu a:hover{background:rgba(255,255,255,.12);color:#fff}
-.give-band .wrap,.messages-grid,.cards,.gdetails,.yt-grid,.contact .cinfo{grid-template-columns:1fr}
-.card,.card:nth-child(n+4){grid-column:auto;aspect-ratio:4/3}
-.gcol-bank{border-left:0;border-bottom:1px solid rgba(255,255,255,.16)}
-.gal{grid-template-columns:1fr 1fr}
+nav ul{flex-direction:column;align-items:flex-start;gap:.6rem}
+.dd-menu{position:static;transform:none;background:rgba(255,255,255,.08);color:#fff;border:0;box-shadow:none;margin-top:.4rem}
+.dd-menu a:hover{background:rgba(255,255,255,.12)}
+.about .wrap,.msg,.msg:nth-child(even),.instwrap,.give-band .wrap,.cinfo,.yt-grid{grid-template-columns:1fr}
+.msg:nth-child(even) figure{order:0}
+.msg figure{max-width:260px}
+.preview{display:none}
+.ilist li{padding-left:0}.ilist li::before{display:none}.ilist:hover li:not(.on){opacity:1}
+.ilist .thumb{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;margin-bottom:1rem}
+.gal{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(130px,34vw)}
+.gal a:first-child{grid-column:span 2;grid-row:span 2}
 footer .facts{grid-template-columns:1fr 1fr}
 }
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
-header,body::before,.card img,.card .desc,.hfade,.contact .cbtns .btn,.nav-dd-chev,.card .ttl,.card .ttl::before,.msg-tab{transition:none}
-.hvid,.hfade{display:none}
-.hero{background:#000 url(images/hero-2.jpg) center/cover no-repeat}
+*{transition:none!important}
+.hvid{display:none}
+.hero{background-image:url(images/hero-2.jpg)}
 }
+
+:root{--disp:"Cairo","Noto Sans Malayalam",system-ui,sans-serif;--body:"Cairo","Noto Sans Malayalam",system-ui,sans-serif}
+body{line-height:1.85}
+h1,h2,h3{letter-spacing:0;line-height:1.35}
+.hero h1{font-size:clamp(2.6rem,8vw,6rem);line-height:1.3;max-width:16ch;font-weight:600}
+.lead,.msg .first{font-weight:400}
+.dd-menu{text-align:right}
+.ilist li{padding:1.5rem 1.25rem 1.5rem 0}
+.ilist li::before{left:auto;right:0}
+.ltr-val{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"Inter",sans-serif}
+nav a.lang{font-family:"Inter",sans-serif}
+@media (max-width:860px){.ilist li{padding-right:0}}
+.ilist li.on h3{transform:translateX(-8px)}
+.ilist h3::after{content:"←";transform:translateX(10px)}
+.ilist p::before,.ilist p::after{left:auto;right:0}
+.ilist p::after{transform-origin:right}
+.preview .pi{transform:translateX(-28px) scale(1.08)}
 </style>
 </head>
 <body>
@@ -203,19 +216,16 @@ header,body::before,.card img,.card .desc,.hfade,.contact .cbtns .btn,.nav-dd-ch
 <nav id="nav" aria-label="القائمة الرئيسية">
 <ul>
 <li><a href="#home">الرئيسية</a></li>
-<li class="nav-dd">
-<button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="about-dd-menu">من نحن <span class="nav-dd-chev" aria-hidden="true">▾</span></button>
-<div class="nav-dd-menu" id="about-dd-menu">
-<a href="melmuri.html">Melmuri</a>
-<a href="mammad-musliyar.html">Mammad Musliyar</a>
-</div>
+<li class="dd">
+<button type="button" class="dd-btn" aria-expanded="false" aria-controls="about-dd">من نحن <span aria-hidden="true">▾</span></button>
+<div class="dd-menu" id="about-dd"><a href="melmuri.html">Melmuri</a><a href="mammad-musliyar.html">Mammad Musliyar</a></div>
 </li>
 <li><a href="#institutions">المؤسسات</a></li>
 <li><a href="gallery.html">المعرض</a></li>
 <li><a href="#admission">القبول</a></li>
 <li><a href="#contact">تواصل معنا</a></li>
 <li><a class="give" href="#give">ساهم معنا</a></li>
-<li><a class="lang-switch" href="index.html" lang="en">English</a></li>
+<li><a class="lang" href="index.html" lang="en">English</a></li>
 </ul>
 </nav>
 </div>
@@ -223,35 +233,27 @@ header,body::before,.card img,.card .desc,.hfade,.contact .cbtns .btn,.nav-dd-ch
 
 <main id="home">
 <div class="hero">
-<video class="hvid" autoplay muted loop playsinline preload="metadata" poster="images/hero-2.jpg" aria-hidden="true"><source src="images/hero.mp4" type="video/mp4"></video><div class="hfade" aria-hidden="true"></div>
+<video class="hvid" autoplay muted loop playsinline preload="metadata" poster="images/hero-2.jpg" aria-hidden="true"><source src="images/hero.mp4" type="video/mp4"></video>
 <div class="wrap">
 <h1>نجاح في الدنيا والآخرة</h1>
-<div class="btns">
-<a class="btn solid" href="#institutions">استكشف مؤسساتنا</a>
+<div class="btns"><a class="btn" href="#institutions">استكشف مؤسساتنا</a></div>
 </div>
-</div>
-<svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#3fa9e0"/><stop offset=".5" stop-color="#2db34a"/><stop offset="1" stop-color="#8dc63f"/></linearGradient></defs>
-<path d="M0 78C180 18 330 18 520 62S900 112 1100 62 1340 20 1440 52V120H0Z" fill="url(#g)" opacity=".9"/>
-<path d="M0 100C200 56 380 60 560 92S940 118 1120 84 1360 54 1440 80V120H0Z" class="wavefill"/>
-</svg>
 </div>
 
-<section id="about">
-<div class="wrap about">
+<section class="about" id="about">
+<div class="wrap">
 <h2>بناء جيلٍ يجمع بين العلم والأخلاق والرسالة</h2>
 <p class="lead">تعمل أكاديمية السعادة على تنشئة جيلٍ واعٍ ومسؤول أخلاقياً، والنهوض بالفقراء والمحتاجين من خلال توفير التعليم العالي والدعم المجتمعي عبر منظومتها التعليمية والإنسانية المتكاملة.</p>
 </div>
 </section>
 
 <section class="msgsec" id="message">
-<div class="wrap messages-grid">
-<article class="message-card">
-<h2>كلمة رئيس الأكاديمية</h2>
-<img class="portrait" src="images/chairman.jpg" alt="صورة رئيس أكاديمية السعادة">
-<p class="sig">السيد شهيد الدين الباقوي البخاري شيموغا<span>رئيس أكاديمية السعادة</span></p>
+<div class="wrap">
+<article class="msg">
+<figure><img class="portrait" src="images/chairman.jpg" alt="صورة رئيس أكاديمية السعادة"><figcaption class="sig">السيد شهيد الدين الباقوي البخاري شيموغا<span>رئيس أكاديمية السعادة</span></figcaption></figure>
 <div class="body">
-<p>إن التعليم يتجاوز مجرد تحصيل المعرفة؛ فهو بناءٌ للشخصية، وغرسٌ للقيم، وصناعةٌ للتغيير الإيجابي في حياة الإنسان. في أكاديمية السعادة، نتطلع إلى ما هو أبعد من التفوق الأكاديمي لتنشئة جيلٍ يتحلى بالمسؤولية الأخلاقية والرحمة والنزاهة، مع إتاحة التعليم العالي الجيد والدعم الإنساني للفئات المحتاجة والأقل حظاً.</p>
+<h2>كلمة رئيس الأكاديمية</h2>
+<p class="first">إن التعليم يتجاوز مجرد تحصيل المعرفة؛ فهو بناءٌ للشخصية، وغرسٌ للقيم، وصناعةٌ للتغيير الإيجابي في حياة الإنسان. في أكاديمية السعادة، نتطلع إلى ما هو أبعد من التفوق الأكاديمي لتنشئة جيلٍ يتحلى بالمسؤولية الأخلاقية والرحمة والنزاهة، مع إتاحة التعليم العالي الجيد والدعم الإنساني للفئات المحتاجة والأقل حظاً.</p>
 <div class="msg-more" hidden>
 <p>ينبغي ألا تقف الصعوبات المالية عائقاً أمام التعلم أو النمو الشخصي؛ فلكل فرد الحق في تحقيق طموحاته وإمكاناته. وانطلاقاً من مبادئنا التأسيسية، نواصل التزامنا بتمكين الأفراد والارتقاء بالمجتمعات وإحداث أثر إيجابي مستدام.</p>
 <p>أتقدم بخالص الشكر والتقدير لأعضاء الهيئة التدريسية والإدارية والداعمين والمحبين الذين يجعلون هذه المسيرة ممكنة. معاً نبني مستقبلاً ينير فيه العلم العقول، وتصوغ القيم الشخصية، وتفتح الفرص آفاقاً جديدة للحياة.</p>
@@ -259,13 +261,11 @@ header,body::before,.card img,.card .desc,.hfade,.contact .cbtns .btn,.nav-dd-ch
 <button type="button" class="msg-tab" aria-expanded="false" data-more="اقرأ المزيد" data-less="عرض أقل">اقرأ المزيد</button>
 </div>
 </article>
-
-<article class="message-card">
-<h2>كلمة المدير العام</h2>
-<img class="portrait" src="images/gallery/general-manager.jpg" alt="صورة المدير العام لأكاديمية السعادة">
-<p class="sig">بي كي محمد شافعي<span>المدير العام، أكاديمية السعادة</span></p>
+<article class="msg">
+<figure><img class="portrait" src="images/gallery/general-manager.jpg" alt="صورة المدير العام لأكاديمية السعادة"><figcaption class="sig">بي كي محمد شافعي<span>المدير العام، أكاديمية السعادة</span></figcaption></figure>
 <div class="body">
-<p>تكمن قوتنا في أكاديمية السعادة في التزامنا الراسخ بالتعليم والتمكين وخدمة الإنسانية. ونسعى جاهدين لخلق فرصٍ هادفة تساعد الأفراد على النمو، والمجتمعات على الازدهار، والأجيال القادمة على القيادة بالعلم والقيم الأصيلة.</p>
+<h2>كلمة المدير العام</h2>
+<p class="first">تكمن قوتنا في أكاديمية السعادة في التزامنا الراسخ بالتعليم والتمكين وخدمة الإنسانية. ونسعى جاهدين لخلق فرصٍ هادفة تساعد الأفراد على النمو، والمجتمعات على الازدهار، والأجيال القادمة على القيادة بالعلم والقيم الأصيلة.</p>
 <div class="msg-more" hidden>
 <p>تعكس كل مبادرة نطلقها إيماننا بأن أي جهد مخلص — مهما كان بسيطاً — قادر على إحداث فرق دائم في حياة إنسان. وبفضل تفاني فريق عملنا واستمرار دعم المحسنين والمحبين، نتطلع إلى الوصول إلى شرائح أوسع وتحقيق أثر إيجابي ملموس في المجتمع.</p>
 <p>فلنواصل معاً مسيرتنا نحو مستقبل أكثر إشراقاً ونجاحٍ في الدنيا والآخرة.</p>
@@ -279,26 +279,26 @@ header,body::before,.card img,.card .desc,.hfade,.contact .cbtns .btn,.nav-dd-ch
 <section class="inst" id="institutions">
 <div class="wrap">
 <h2>مؤسساتنا</h2>
-<div class="cards">
-<article class="card"><img src="images/masjidu-ssaada.jpg" alt="مسجد السعادة" style="object-position:center 45%" loading="lazy"><h3><button type="button" class="ttl" aria-expanded="false">مسجد السعادة</button></h3><p class="desc">مركز للعبادة والارتقاء الروحي وتآلف المجتمع، يحتضن الصلوات وحلقات العلم الشرعي ويعزز القيم الإسلامية السامية.</p></article>
-<article class="card"><img src="images/dawa-college.jpg" alt="طلاب كلية الدعوة الإسلامية" style="object-position:center 30%" loading="lazy"><h3><button type="button" class="ttl" aria-expanded="false">كلية الدعوة الإسلامية</button></h3><p class="desc">مؤسسة أكاديمية تُعنى بإعداد علماء راسخين ودعاة مسؤولين من خلال الدراسات الإسلامية الشاملة والتربية الروحية والتأهيل الدعوي.</p></article>
-<article class="card"><img src="images/madrasathu-ssada.jpg" alt="مبنى مدرسة السعادة" style="object-position:center 50%" loading="lazy"><h3><button type="button" class="ttl" aria-expanded="false">مدرسة السعادة</button></h3><p class="desc">مؤسسة تربوية مخصصة لتنشئة النشء على التربية الإسلامية والقيم الأخلاقية وبناء الشخصية، لإعداد جيل يهتدي بالعلم والإيمان وحسن الخلق.</p></article>
-<article class="card card-2line"><img src="images/women-institute.jpg" alt="طالبات في معهد تمكين المرأة" style="object-position:center 30%" loading="lazy"><h3><button type="button" class="ttl" aria-expanded="false">معهد تمكين المرأة</button></h3><p class="desc">يلتزم بتمكين المرأة عبر التعليم وتنمية المهارات والتطوير الشخصي والوعي المجتمعي، لتكون عنصراً فاعلاً ومستقلاً وواثقاً في بناء المجتمع.</p></article>
-<article class="card card-2line"><img src="images/hope-shore.jpg" alt="أطفال يقرأون معاً في مبادرة شاطئ الأمل" style="object-position:center 30%" loading="lazy"><h3><button type="button" class="ttl" aria-expanded="false">شاطئ الأمل – لرعاية الأيتام والأرامل</button></h3><p class="desc">مبادرة إنسانية تُعنى برعاية الأيتام والأرامل عبر الكفالة التعليمية والمساعدات المالية والدعم الأساسي، بما يضمن لهم حياة كريمة ومستقرة.</p></article>
-<article class="card card-2line"><img src="images/vadee-hasan.jpg" alt="معلم يوجه الطلاب في وادي حسن - مركز التميز" style="object-position:center 25%" loading="lazy"><h3><button type="button" class="ttl" aria-expanded="false">وادي حسن – مركز التميز</button></h3><p class="desc">يركز على التفوق الأكاديمي والتعليم المنهجي والتنمية الشاملة للطلاب، لإعداد متعلمين يحققون أعلى مستويات المعرفة والقيادة.</p></article>
-<article class="card"><img src="images/hifz-quran-college.jpg" alt="طلاب ومعلم في كلية تحفيظ القرآن" style="object-position:center 25%" loading="lazy"><h3><button type="button" class="ttl" aria-expanded="false">كلية تحفيظ القرآن الكريم</button></h3><p class="desc">تُعنى بتوجيه الطلاب نحو حفظ القرآن الكريم وتلاوته وتدبر معانيه وفق أحكام التجويد المتقنة والانضباط والتربية الروحية.</p></article>
-<article class="card card-2line"><img src="images/mmrc.jpg" alt="كتب ومكتبة في مركز محمد مسليار للأبحاث" style="object-position:center 45%" loading="lazy"><h3><button type="button" class="ttl" aria-expanded="false">مركز محمد مسليار للأبحاث (MMRC)</button></h3><p class="desc">منارة للدراسات العلمية والبحث الأرشيفي والتقصي الفكري، لحفظ التراث وتطوير البحث الرصين في العلوم الإسلامية والاجتماعية.</p></article>
-<article class="card"><img src="images/santhwanam-care.jpg" alt="الرعاية الإنسانية في مركز سانثوانام للرعاية" style="object-position:center 40%" loading="lazy"><h3><button type="button" class="ttl" aria-expanded="false">مركز سانثوانام للرعاية</button></h3><p class="desc">مبادرة رعاية إنسانية رحيمة تقدم المساندة والإغاثة والرعاية الحانية للأفراد والأسر ممن يواجهون المرض أو الشدائد أو الحاجة.</p></article>
+<div class="instwrap">
+<ul class="ilist">
+<li class="on" tabindex="0"><img class="thumb" src="images/masjidu-ssaada.jpg" alt="مسجد السعادة" style="object-position:center 45%" loading="lazy"><h3>مسجد السعادة</h3><p>مركز للعبادة والارتقاء الروحي وتآلف المجتمع، يحتضن الصلوات وحلقات العلم الشرعي ويعزز القيم الإسلامية السامية.</p></li>
+<li tabindex="0"><img class="thumb" src="images/dawa-college.jpg" alt="طلاب كلية الدعوة الإسلامية" style="object-position:center 30%" loading="lazy"><h3>كلية الدعوة الإسلامية</h3><p>مؤسسة أكاديمية تُعنى بإعداد علماء راسخين ودعاة مسؤولين من خلال الدراسات الإسلامية الشاملة والتربية الروحية والتأهيل الدعوي.</p></li>
+<li tabindex="0"><img class="thumb" src="images/madrasathu-ssada.jpg" alt="مبنى مدرسة السعادة" style="object-position:center 50%" loading="lazy"><h3>مدرسة السعادة</h3><p>مؤسسة تربوية مخصصة لتنشئة النشء على التربية الإسلامية والقيم الأخلاقية وبناء الشخصية، لإعداد جيل يهتدي بالعلم والإيمان وحسن الخلق.</p></li>
+<li tabindex="0"><img class="thumb" src="images/women-institute.jpg" alt="طالبات في معهد تمكين المرأة" style="object-position:center 30%" loading="lazy"><h3>معهد تمكين المرأة</h3><p>يلتزم بتمكين المرأة عبر التعليم وتنمية المهارات والتطوير الشخصي والوعي المجتمعي، لتكون عنصراً فاعلاً ومستقلاً وواثقاً في بناء المجتمع.</p></li>
+<li tabindex="0"><img class="thumb" src="images/hope-shore.jpg" alt="أطفال يقرأون معاً في مبادرة شاطئ الأمل" style="object-position:center 30%" loading="lazy"><h3>شاطئ الأمل – لرعاية الأيتام والأرامل</h3><p>مبادرة إنسانية تُعنى برعاية الأيتام والأرامل عبر الكفالة التعليمية والمساعدات المالية والدعم الأساسي، بما يضمن لهم حياة كريمة ومستقرة.</p></li>
+<li tabindex="0"><img class="thumb" src="images/vadee-hasan.jpg" alt="معلم يوجه الطلاب في وادي حسن - مركز التميز" style="object-position:center 25%" loading="lazy"><h3>وادي حسن – مركز التميز</h3><p>يركز على التفوق الأكاديمي والتعليم المنهجي والتنمية الشاملة للطلاب، لإعداد متعلمين يحققون أعلى مستويات المعرفة والقيادة.</p></li>
+<li tabindex="0"><img class="thumb" src="images/hifz-quran-college.jpg" alt="طلاب ومعلم في كلية تحفيظ القرآن" style="object-position:center 25%" loading="lazy"><h3>كلية تحفيظ القرآن الكريم</h3><p>تُعنى بتوجيه الطلاب نحو حفظ القرآن الكريم وتلاوته وتدبر معانيه وفق أحكام التجويد المتقنة والانضباط والتربية الروحية.</p></li>
+<li tabindex="0"><img class="thumb" src="images/mmrc.jpg" alt="كتب ومكتبة في مركز محمد مسليار للأبحاث" style="object-position:center 45%" loading="lazy"><h3>مركز محمد مسليار للأبحاث (MMRC)</h3><p>منارة للدراسات العلمية والبحث الأرشيفي والتقصي الفكري، لحفظ التراث وتطوير البحث الرصين في العلوم الإسلامية والاجتماعية.</p></li>
+<li tabindex="0"><img class="thumb" src="images/santhwanam-care.jpg" alt="الرعاية الإنسانية في مركز سانثوانام للرعاية" style="object-position:center 40%" loading="lazy"><h3>مركز سانثوانام للرعاية</h3><p>مبادرة رعاية إنسانية رحيمة تقدم المساندة والإغاثة والرعاية الحانية للأفراد والأسر ممن يواجهون المرض أو الشدائد أو الحاجة.</p></li>
+</ul>
+<figure class="preview" aria-hidden="true"><img id="pimg" class="pi show" src="images/masjidu-ssaada.jpg" alt="" style="object-position:center 45%"><img id="pimg2" class="pi" src="" alt=""><figcaption id="pcap"></figcaption></figure>
 </div>
 </div>
 </section>
 
 <section class="admit" id="admission">
 <div class="wrap">
-<div>
-<h2>القبول والتسجيل</h2>
-<p>هل ترغب في الالتحاق بإحدى مؤسساتنا؟ تواصل معنا وسنرشدك في جميع خطوات التسجيل.</p>
-</div>
+<div><h2>القبول والتسجيل</h2><p>هل ترغب في الالتحاق بإحدى مؤسساتنا؟ تواصل معنا وسنرشدك في جميع خطوات التسجيل.</p></div>
 <a class="btn" href="#contact">استفسر عن القبول</a>
 </div>
 </section>
@@ -309,68 +309,159 @@ header,body::before,.card img,.card .desc,.hfade,.contact .cbtns .btn,.nav-dd-ch
 <h2>ادعم أكاديمية السعادة</h2>
 <h3 class="sub">اصنع أملاً بدعمك وعطائك</h3>
 <p>يسهم دعمكم الكريم في تمكين أكاديمية السعادة من مواصلة رسالتها في تقديم التعليم الجيد، وخدمة المجتمعات، ومساندة المحتاجين. معاً نصنع الفرص ونبني مجتمعاً أفضل.</p>
-</div>
 <a class="btn" href="#contact">تواصل معنا بشأن التبرع</a>
+</div>
 <div class="gdetails">
-<div class="gcol gcol-bank">
+<div class="gcol">
 <h3>تفاصيل الحساب البنكي</h3>
 <dl>
 <dt>اسم الحساب</dt><dd><span class="ltr-val">SA'ADA EDUCATIONAL &amp; CHARITABLE TRUST COMMITTEE</span></dd>
 <dt>البنك</dt><dd>بنك أكسيس (<span class="ltr-val">Axis Bank</span>)</dd>
 <dt>الفرع</dt><dd>فالانشيري (<span class="ltr-val">Valanchery</span>)</dd>
-<dt>رقم الحساب</dt><dd><span class="ltr-val">922020062552067</span></dd>
-<dt>رمز <span class="ltr-val">IFSC</span></dt><dd><span class="ltr-val">UTIB0004026</span></dd>
+<dt>رقم الحساب</dt><dd><span class="ltr-val">922020062552067</span><button type="button" class="cp" data-c="922020062552067">نسخ</button></dd>
+<dt>رمز <span class="ltr-val">IFSC</span></dt><dd><span class="ltr-val">UTIB0004026</span><button type="button" class="cp" data-c="UTIB0004026">نسخ</button></dd>
 </dl>
 </div>
-<div class="gcol gcol-gpay">
+<div class="gcol">
 <h3>Google Pay</h3>
 <div class="gpay-badge"><img src="images/gpay.png" alt="Google Pay"></div>
 <dl>
 <dt>رقم <span class="ltr-val">Google Pay</span></dt>
-<dd><span class="ltr-val">97 4545 8598</span></dd>
+<dd><span class="ltr-val">97 4545 8598</span><button type="button" class="cp" data-c="9745458598">نسخ</button></dd>
 </dl>
-<div class="qr-slot" aria-label="مساحة رمز QR">رمز QR<br><span>قريباً</span></div>
+<div class="qr-slot" aria-label="مساحة رمز QR">رمز QR<span>قريباً</span></div>
 </div>
 </div>
 <p class="gnote">يرجى استخدام البيانات المنشورة هنا فقط، والاتصال بنا على الرقم <span class="ltr-val">+91 97454 58598</span> في حال رغبتكم في تأكيدها.</p>
 </div>
 </section>
 
-<section id="gallery"><div class="wrap">
+<section id="gallery">
+<div class="wrap">
 <h2>محطات وإنجازات</h2>
 <p>لقطات من حفل وضع حجر الأساس واللقاءات والفعاليات المجتمعية.</p>
-<div class="gal"><a href="gallery.html"><img src="images/gallery/01-foundation-ceremony.jpg" alt="العلماء والضيوف على المنصة في حفل وضع حجر الأساس لأكاديمية السعادة" loading="lazy" style="object-position:center top"></a><a href="gallery.html"><img src="images/gallery/02-foundation-stone-laying.jpg" alt="وضع حجر الأساس ليلاً" loading="lazy" style="object-position:center center"></a><a href="gallery.html"><img src="images/gallery/03-mosque-foundation-ceremony.jpg" alt="الحضور حول حجر الأساس لمشروع المسجد" loading="lazy" style="object-position:center center"></a><a href="gallery.html"><img src="images/gallery/04-logo-unveiling.jpg" alt="تدشين شعار أكاديمية السعادة على المنصة" loading="lazy" style="object-position:center 40%"></a><a href="gallery.html"><img src="images/gallery/05-scholars-on-stage.jpg" alt="العلماء والضيوف على المنصة مع الحضور" loading="lazy" style="object-position:center 30%"></a></div>
-<p class="galmore"><a class="btn" href="gallery.html">عرض جميع الصور</a></p>
+<div class="gal">
+<a href="gallery.html"><img src="images/gallery/01-foundation-ceremony.jpg" alt="العلماء والضيوف على المنصة في حفل وضع حجر الأساس لأكاديمية السعادة" loading="lazy" style="object-position:center top"></a>
+<a href="gallery.html"><img src="images/gallery/02-foundation-stone-laying.jpg" alt="وضع حجر الأساس ليلاً" loading="lazy"></a>
+<a href="gallery.html"><img src="images/gallery/03-mosque-foundation-ceremony.jpg" alt="الحضور حول حجر الأساس لمشروع المسجد" loading="lazy"></a>
+<a href="gallery.html"><img src="images/gallery/04-logo-unveiling.jpg" alt="تدشين شعار أكاديمية السعادة على المنصة" loading="lazy" style="object-position:center 40%"></a>
+<a href="gallery.html"><img src="images/gallery/05-scholars-on-stage.jpg" alt="العلماء والضيوف على المنصة مع الحضور" loading="lazy" style="object-position:center 30%"></a>
+</div>
+<p class="galmore"><a class="btn ghost" href="gallery.html">عرض جميع الصور</a></p>
 <div class="yt-strip">
 <h3>شاهد على يوتيوب</h3>
 <div class="yt-grid">
-<a class="yt-card" href="http://www.youtube.com/watch?v=q4y_2JlKZ4g" target="_blank" rel="noopener">
-<img src="https://i.ytimg.com/vi/q4y_2JlKZ4g/hqdefault.jpg" alt="الحفل الختامي للذكرى الأربعين للدرس في فينغاد" loading="lazy">
-<span>الحفل الختامي للذكرى الأربعين للدرس (فينغاد)</span>
-</a>
-<a class="yt-card" href="http://www.youtube.com/watch?v=vb0NXCUGT30" target="_blank" rel="noopener">
-<img src="https://i.ytimg.com/vi/vb0NXCUGT30/hqdefault.jpg" alt="الحفل الافتتاحي للذكرى الأربعين للدرس في فينغاد" loading="lazy">
-<span>الحفل الافتتاحي للذكرى الأربعين للدرس (فينغاد)</span>
-</a>
-<a class="yt-card" href="http://www.youtube.com/watch?v=M9_sk2eD0QE" target="_blank" rel="noopener">
-<img src="https://i.ytimg.com/vi/M9_sk2eD0QE/hqdefault.jpg" alt="مسيرة المولد النبوي في سعادة نغر – فينغاد ميلموري" loading="lazy">
-<span>مسيرة المولد النبوي – سعادة نغر، فينغاد ميلموري (29 أغسطس 2026)</span>
-</a>
+<a class="yt-card" href="http://www.youtube.com/watch?v=q4y_2JlKZ4g" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/q4y_2JlKZ4g/hqdefault.jpg" alt="الحفل الختامي للذكرى الأربعين للدرس في فينغاد" loading="lazy"><span>الحفل الختامي للذكرى الأربعين للدرس (فينغاد)</span></a>
+<a class="yt-card" href="http://www.youtube.com/watch?v=vb0NXCUGT30" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/vb0NXCUGT30/hqdefault.jpg" alt="الحفل الافتتاحي للذكرى الأربعين للدرس في فينغاد" loading="lazy"><span>الحفل الافتتاحي للذكرى الأربعين للدرس (فينغاد)</span></a>
+<a class="yt-card" href="http://www.youtube.com/watch?v=M9_sk2eD0QE" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/M9_sk2eD0QE/hqdefault.jpg" alt="مسيرة المولد النبوي في سعادة نغر – فينغاد ميلموري" loading="lazy"><span>مسيرة المولد النبوي – سعادة نغر، فينغاد ميلموري (29 أغسطس 2026)</span></a>
 </div>
 </div>
-</div></section>
+</div>
+</section>
 
 <section class="contact" id="contact">
 <div class="wrap">
 <h2>تواصل معنا</h2>
-<div class="ccard">
 <dl class="cinfo">
 <div><dt>العنوان</dt><dd>سعادة نغر، فينغاد ميلموري، مالابورام، كيرالا</dd></div>
 <div><dt>الهاتف والواتساب</dt><dd><a href="tel:+919745458598"><span class="ltr-val">+91 97454 58598</span></a></dd></div>
 <div><dt>البريد الإلكتروني</dt><dd><a href="mailto:saadaacademy313@gmail.com"><span class="ltr-val">saadaacademy313@gmail.com</span></a></dd></div>
 <div><dt>ساعات العمل</dt><dd>من 9 صباحاً إلى 6 مساءً</dd></div>
 </dl>
-<div class="btns cbtns">
-<a class="btn btn-icon" href="tel:+919745458598"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.12.37 2.33.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.27.2 2.48.57 3.6a1 1 0 0 1-.24 1l-2.23 2.2Z" fill="currentColor"/></svg><span>اتصل بنا</span></a>
-<a class="btn btn-icon" href="https://wa.me/919745458598" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.59 5.96L0 24l6.3-1.65a11.86 11.86 0 0 0 5.77 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43ZM12.08 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 7c0 5.45-4.44 9.89-9.89 9.89Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48a9 9 0 0 1-1.66-2.06c-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" fill="currentColor"/></svg><span>واتساب</span></a>
-<a class="btn btn-icon" href="mailto:saadaacademy313@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2H4Zm0 2h16v.24l-8 5-8-5V8Zm0 8v-5.38l7.44 4.65a1 1 0 0 0 1.12 0L20 10.62V16H4Z" fill="
+<div class="cbtns">
+<a class="btn" href="tel:+919745458598">اتصل بنا</a>
+<a class="btn ghost" href="https://wa.me/919745458598" rel="noopener">واتساب</a>
+<a class="btn ghost" href="mailto:saadaacademy313@gmail.com">راسلنا</a>
+<a class="btn ghost" href="https://www.facebook.com/share/1CoebiAKzt/?mibextid=wwXIfr" rel="noopener">فيسبوك</a>
+<a class="btn ghost" href="https://www.youtube.com/@saadaacademy8933" target="_blank" rel="noopener">يوتيوب</a>
+</div>
+</div>
+</section>
+
+<section class="legal" id="privacy"><div class="wrap">
+<h2>سياسة الخصوصية</h2><p>آخر تحديث: 4 نوفمبر 2026</p>
+<h3>من نحن</h3><p>أكاديمية السعادة، سعادة نغر، فينغاد ميلموري، مالابورام، كيرالا. البريد الإلكتروني: saadaacademy313@gmail.com. الهاتف: <span class="ltr-val">+91 97454 58598</span>.</p>
+<h3>ما الذي نجمعه</h3><p>لا يحتوي هذا الموقع على حسابات أو نماذج أو مدفوعات إلكترونية، ولا يطلب منك إدخال معلومات شخصية. وإذا تواصلت معنا عبر الهاتف أو واتساب أو البريد الإلكتروني، فإننا نتلقى ما تختار مشاركته، مثل اسمك ورقمك وبريدك الإلكتروني ورسالتك. وقد تتضمن استفسارات القبول بيانات عن المتقدم.</p>
+<h3>كيف نستخدمها</h3><p>نستخدم بياناتك للرد عليك، والتعامل مع استفسارات القبول، ومشاركة معلومات عن مؤسساتنا، وتأكيد التبرعات، والاحتفاظ بالسجلات التي يتطلبها القانون. ولا نبيع المعلومات الشخصية ولا نؤجرها.</p>
+<h3>المشاركة</h3><p>لا نشارك المعلومات إلا عندما يقتضي القانون ذلك، أو مع من يساعدون في تشغيل مؤسساتنا ويحافظون على سريتها.</p>
+<h3>أطراف ثالثة</h3><p>تحمّل هذه الصفحة الخطوط من Google Fonts، لذلك يتصل متصفحك بـ Google ويظهر عنوان IP الخاص بك لها. وروابط فيسبوك وواتساب تقود إلى خدمات لها سياسات خصوصية خاصة بها. ولا نضيف أي أدوات إعلان أو تتبع إلى هذه الصفحة. وقد يحتفظ مزود الاستضافة بسجلات تقنية أساسية لأغراض الأمان والتشغيل.</p>
+<h3>مدة الاحتفاظ بالمعلومات</h3><p>نحتفظ بالمعلومات فقط للمدة اللازمة للغرض الذي قُدمت من أجله، أو وفق ما يقتضيه القانون.</p>
+<h3>الأطفال</h3><p>يرجى تقديم الاستفسارات المتعلقة بالطفل عن طريق أحد الوالدين أو الوصي.</p>
+<h3>خياراتك</h3><p>يمكنك أن تطلب منا عرض المعلومات التي نحتفظ بها عنك أو تصحيحها أو حذفها عبر مراسلة saadaacademy313@gmail.com.</p>
+<h3>التغييرات</h3><p>قد نحدّث هذه السياسة، ويبيّن التاريخ أعلاه آخر نسخة.</p>
+<p><a href="#contact">إغلاق</a></p></div></section>
+
+<section class="legal" id="terms"><div class="wrap">
+<h2>شروط الاستخدام</h2><p>آخر تحديث: 4 نوفمبر 2026</p>
+<h3>عن هذا الموقع</h3><p>يقدم هذا الموقع معلومات عن أكاديمية السعادة ومؤسساتها. وباستخدامه فإنك توافق على هذه الشروط.</p>
+<h3>الدقة</h3><p>نحرص على صحة المعلومات، لكن البرامج والمواعيد وشروط القبول والرسوم قد تتغير. يرجى التأكد من مكتبنا قبل الاعتماد عليها.</p>
+<h3>التبرعات</h3><p>التبرعات طوعية. يرجى استخدام بيانات الحساب البنكي أو الدفع المنشورة في هذا الموقع فقط، والاتصال على <span class="ltr-val">+91 97454 58598</span> إذا رغبت في تأكيدها. ولسنا مسؤولين عن أي مبالغ تُرسل إلى حساب آخر. وإذا أجريت دفعة عن طريق الخطأ، فتواصل معنا في أقرب وقت ممكن.</p>
+<h3>المحتوى</h3><p>الاسم والشعار والنصوص والصور في هذا الموقع ملك لأكاديمية السعادة أو مستخدمة بإذن. يرجى عدم نسخها أو إعادة استخدامها دون إذن كتابي منا. ويمكنك مشاركة رابط الموقع.</p>
+<h3>الاستخدام السليم</h3><p>يرجى عدم إساءة استخدام الموقع أو التدخل فيه أو انتحال صفة أكاديمية السعادة أو موظفيها.</p>
+<h3>مواقع أخرى</h3><p>نضع روابط لخدمات أخرى مثل فيسبوك وواتساب. نحن لا نتحكم بها ولسنا مسؤولين عن محتواها.</p>
+<h3>المسؤولية</h3><p>يُقدَّم هذا الموقع كما هو. وبالقدر الذي يسمح به القانون، لا تتحمل أكاديمية السعادة المسؤولية عن أي خسارة ناتجة عن استخدامه.</p>
+<h3>القانون الحاكم</h3><p>تخضع هذه الشروط لقوانين الهند، وتختص محاكم مالابورام في كيرالا بالنظر فيها.</p>
+<h3>التغييرات والتواصل</h3><p>قد نحدّث هذه الشروط. للاستفسار: saadaacademy313@gmail.com.</p>
+<p><a href="#contact">إغلاق</a></p></div></section>
+</main>
+
+<footer>
+<div class="wrap facts">
+<div><span>التأسيس</span>17 أكتوبر 2017</div>
+<div><span>الموقع</span>سعادة نغر، فينغاد ميلموري، مالابورام</div>
+<div><span>رئيس الأكاديمية</span>السيد شهيد الدين الباقوي البخاري شيموغا</div>
+<div><span>المدير العام</span>بي كي محمد شافعي</div>
+</div>
+<div class="wrap row">
+<img src="images/logo-white.png" alt="أكاديمية السعادة">
+<p>© 2017–2026 أكاديمية السعادة، مالابورام، كيرالا</p>
+<p class="flinks"><a href="#privacy">سياسة الخصوصية</a> <a href="#terms">شروط الاستخدام</a> <a href="https://www.youtube.com/@saadaacademy8933" target="_blank" rel="noopener">يوتيوب</a></p>
+</div>
+</footer>
+
+<script>
+(function(){
+var d=document.documentElement,b=document.querySelector('.menu'),n=document.getElementById('nav');
+b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('open');b.setAttribute('aria-expanded','false')}});
+var dd=document.querySelector('.dd'),db=document.querySelector('.dd-btn');
+db.addEventListener('click',function(e){e.stopPropagation();var o=dd.classList.toggle('open');db.setAttribute('aria-expanded',o)});
+document.addEventListener('click',function(e){if(!dd.contains(e.target)){dd.classList.remove('open');db.setAttribute('aria-expanded','false')}});
+var s=function(){d.classList.toggle('scrolled',window.scrollY>40)};
+window.addEventListener('scroll',s,{passive:true});s();
+document.querySelectorAll('.msg-tab').forEach(function(t){t.addEventListener('click',function(){
+var m=t.closest('.body').querySelector('.msg-more'),o=m.hidden;m.hidden=!o;
+t.setAttribute('aria-expanded',String(o));
+t.textContent=o?t.getAttribute('data-less'):t.getAttribute('data-more')})});
+var lis=document.querySelectorAll('.ilist li'),pi=document.getElementById('pimg');
+function pick(li){var im=li.querySelector('.thumb');if(!im||li.classList.contains('on'))return;
+lis.forEach(function(x){x.classList.remove('on')});li.classList.add('on');
+nxt.src=im.getAttribute('src');nxt.style.objectPosition=im.style.objectPosition||'center';
+var a=nxt,b=cur;cur=a;nxt=b;
+requestAnimationFrame(function(){a.classList.add('show');b.classList.remove('show')});
+pc.textContent=li.querySelector('h3').textContent}
+var pi2=document.getElementById('pimg2'),pc=document.getElementById('pcap'),cur=pi,nxt=pi2;
+lis.forEach(function(li){var m=li.querySelector('.thumb');if(m){var q=new Image();q.src=m.getAttribute('src')}});
+pc.textContent=lis[0].querySelector('h3').textContent;
+lis.forEach(function(li){['mouseenter','focus','click'].forEach(function(ev){li.addEventListener(ev,function(){pick(li)})})});
+document.querySelectorAll('.cp').forEach(function(c){c.addEventListener('click',function(){
+var v=c.getAttribute('data-c'),done=function(){c.textContent='تم النسخ';setTimeout(function(){c.textContent='نسخ'},1800)};
+try{navigator.clipboard.writeText(v).then(done,function(){})}catch(e){}})});
+var v=document.querySelector('.hvid');if(v){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})}
+var lst=document.querySelector('.ilist'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+d.classList.add('js');
+if('IntersectionObserver' in window&&!rm){
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){lis.forEach(function(li,i){li.style.transitionDelay=(i*70)+'ms';li.classList.add('in')});setTimeout(function(){lis.forEach(function(li){li.style.transitionDelay=''})},1200);io.disconnect()}})},{threshold:.1});io.observe(lst)}
+else{lis.forEach(function(li){li.classList.add('in')})}
+if(!rm&&matchMedia('(min-width:861px)').matches&&'IntersectionObserver' in window){
+var t=null,vis=false;
+var stop=function(){if(t){clearInterval(t);t=null}};
+var go=function(){stop();t=setInterval(function(){var c=0;lis.forEach(function(x,i){if(x.classList.contains('on'))c=i});pick(lis[(c+1)%lis.length])},4500)};
+new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis){go()}else{stop()}},{threshold:.3}).observe(lst);
+lst.addEventListener('mouseenter',stop);lst.addEventListener('focusin',stop);
+lst.addEventListener('mouseleave',function(){if(vis)go()});lst.addEventListener('focusout',function(){if(vis)go()});
+}
+})();
+</script>
+</body>
+</html>
