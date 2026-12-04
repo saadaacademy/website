@@ -100,13 +100,37 @@ html.scrolled .menu{border-color:var(--line)}
 .js .ilist li:not(.in){opacity:0;transform:translateY(18px)}
 
 .ilist .thumb{display:none}
+.sch{display:flex;flex-wrap:wrap;align-items:flex-end;gap:1rem;margin-top:1.1rem}
+.sc{margin:0;width:128px}
+.sc.sm{width:104px}
+.sc img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:10px;background:var(--line)}
+.sc figcaption{font-size:.85rem;line-height:1.4;margin-top:.5rem;font-weight:500}
+.sc small{display:block;color:var(--muted);font-weight:400;font-size:.82rem}
 .preview{position:sticky;top:calc(96px + env(safe-area-inset-top,0px));margin:0;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--navy)}
 .preview .pi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:translateX(28px) scale(1.08);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .preview .pi.show{opacity:1;transform:none}
 .preview figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.5rem 1.25rem 1.1rem;color:#fff;font:400 1.2rem var(--disp);background:linear-gradient(0deg,rgba(6,14,22,.78),transparent)}
 
 .admit{background:var(--navy);color:#fff}
-.admit .wrap{display:flex;flex-wrap:wrap;gap:2rem;align-items:center;justify-content:space-between}
+.admit .wrap{display:block}
+.admit .intro{margin:0 0 1.75rem}
+.atabs{display:flex;flex-wrap:wrap;gap:.6rem}
+.atab{font:500 .98rem var(--body);color:#fff;background:transparent;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:.6rem 1.2rem;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.atab:hover{border-color:var(--gold)}
+.atab[aria-selected="true"]{background:var(--gold);border-color:var(--gold);color:#10202e}
+.apanel{margin-top:1.5rem;max-width:760px;border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:clamp(1.5rem,4vw,2.25rem);background:rgba(255,255,255,.05)}
+.apanel[hidden]{display:none}
+.apanel:not([hidden]){animation:pop .4s ease}
+.apanel h3{font-size:clamp(1.5rem,3vw,2rem);margin:.7rem 0}
+.admit .apanel p{color:#d6e2ec;margin:0 0 1.5rem}
+.apill{display:inline-block;background:var(--gold);color:#10202e;font:600 .8rem var(--body);padding:.2rem .75rem;border-radius:999px}
+.abtns{display:flex;flex-wrap:wrap;gap:.7rem}
+.apanel .sch{margin:-.25rem 0 1.5rem}
+.apanel .sc figcaption{color:#fff}
+.apanel .sc small{color:#b9cad8}
+.apanel .sc img{background:rgba(255,255,255,.12)}
+.admit .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.admit .btn.ghost:hover{background:#fff;color:var(--navy)}
 .admit h2{margin-bottom:.5rem}.admit p{margin:0;color:#d6e2ec}
 .admit .btn{background:#fff;border-color:#fff;color:var(--navy)}
 .admit .btn:hover{background:transparent;color:#fff}
@@ -225,7 +249,7 @@ footer .facts{grid-template-columns:1fr 1fr}
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
 *{transition:none!important}
-.hvid{display:none}.amt .v{animation:none}
+.hvid{display:none}.amt .v,.apanel{animation:none}
 .hero{background-image:url(images/hero-2.jpg)}
 }
 </style>
@@ -304,12 +328,12 @@ html{scroll-behavior:auto}
 <div class="instwrap">
 <ul class="ilist">
 <li class="on" tabindex="0"><img class="thumb" src="images/masjidu-ssaada.jpg" alt="The Masjidu Ssa’ada mosque" style="object-position:center 45%" loading="lazy"><h3>Masjidu Ssa’ada</h3><p>A centre of worship, spiritual growth, and community unity, serving as a place for prayers, religious learning, and the promotion of Islamic values.</p></li>
-<li tabindex="0"><img class="thumb" src="images/dawa-college.jpg" alt="Students studying together at Islamic Da’wa College" style="object-position:center 30%" loading="lazy"><h3>Islamic Da’wa College</h3><p>An institution dedicated to developing knowledgeable Islamic scholars and responsible preachers through comprehensive Islamic studies, spiritual development, and Da’wah training.</p></li>
+<li tabindex="0"><img class="thumb" src="images/dawa-college.jpg" alt="Students studying together at Sa’ada Da’wa College" style="object-position:center 30%" loading="lazy"><h3>Sa’ada Da’wa College</h3><p>An institution dedicated to developing knowledgeable Islamic scholars and responsible preachers through comprehensive Islamic studies, spiritual development, and Da’wah training under the guidance and supervision of Usthad Abdul Azeez Musliyar, Kuruvambalam.</p></li>
+<li tabindex="0"><img class="thumb" src="images/vadee-hasan.jpg" alt="Teacher guiding students studying together in a classroom at Vadee Hasan - Centre for Excellence" style="object-position:center 25%" loading="lazy"><h3>Vadee Hasan - Centre for Excellence</h3><p>Focused on academic excellence, structured learning, and holistic student development, preparing learners to achieve high standards of knowledge and leadership under the guidance and supervision of Usthad PSK Darimi Edayur and Usthad Unais Kamil Saqafi.</p></li>
+<li tabindex="0"><img class="thumb" src="images/hifz-quran-college.jpg" alt="Students and teacher gathered outdoors at Hifz Qur’an College" style="object-position:center 25%" loading="lazy"><h3>Hifz Qur’an College</h3><p>Dedicated to guiding students in memorizing, reciting, and understanding the Holy Qur’an with proper tajweed, discipline, and spiritual grounding.</p></li>
 <li tabindex="0"><img class="thumb" src="images/madrasathu-ssada.jpg" alt="The Madrasathu Ssa’da building" style="object-position:center 50%" loading="lazy"><h3>Madrasathu Ssa’da</h3><p>Dedicated to nurturing young minds through Islamic education, moral values, and character development, shaping a generation guided by knowledge, faith, and good conduct.</p></li>
-<li tabindex="0"><img class="thumb" src="images/women-institute.jpg" alt="Women students reading together" style="object-position:center 30%" loading="lazy"><h3>Institute for Women Empowerment</h3><p>Committed to empowering women through education, skill development, personal growth, and awareness, enabling them to become confident, independent, and active contributors to society.</p></li>
+<li tabindex="0"><img class="thumb" src="images/women-institute.jpg" alt="Women students reading together" style="object-position:center 30%" loading="lazy"><h3>Mission for Women Empowerment</h3><p>Committed to empowering women through education, skill development, personal growth, and awareness, enabling them to become confident, independent, and active contributors to society.</p></li>
 <li tabindex="0"><img class="thumb" src="images/hope-shore.jpg" alt="Children smiling and reading together" style="object-position:center 30%" loading="lazy"><h3>Hope Shore – Orphan and Widows Care</h3><p>A humanitarian initiative committed to supporting orphans and widows through care, education, financial assistance, and essential support, helping them lead dignified and fulfilling lives.</p></li>
-<li tabindex="0"><img class="thumb" src="images/vadee-hasan.jpg" alt="Teacher guiding students studying together in a classroom at Vadee Hasan - Centre for Excellence" style="object-position:center 25%" loading="lazy"><h3>Vadee Hasan - Centre for Excellence</h3><p>Focused on academic excellence, structured learning, and holistic student development, preparing learners to achieve high standards of knowledge and leadership.</p></li>
-<li tabindex="0"><img class="thumb" src="images/hifz-quran-college.jpg" alt="Students and teacher gathered outdoors at Hifz Quran College" style="object-position:center 25%" loading="lazy"><h3>Hifz Quran College</h3><p>Dedicated to guiding students in memorizing, reciting, and understanding the Holy Qur’an with proper tajweed, discipline, and spiritual grounding.</p></li>
 <li tabindex="0"><img class="thumb" src="images/mmrc.jpg" alt="Books on a study table in front of library shelves at Mammad Musliyar Research Centre" style="object-position:center 45%" loading="lazy"><h3>Mammad Musliyar Research Centre (MMRC)</h3><p>A hub for scholarly study, archival research, and intellectual inquiry, preserving heritage and advancing thoughtful research in Islamic and social disciplines.</p></li>
 <li tabindex="0"><img class="thumb" src="images/santhwanam-care.jpg" alt="Hands held gently in compassionate care at Santhwanam Care Centre" style="object-position:center 40%" loading="lazy"><h3>Santhwanam Care Centre</h3><p>A compassionate care and support initiative offering comfort, relief, and attentive assistance to individuals and families facing illness, hardship, or vulnerability.</p></li>
 </ul>
@@ -320,8 +344,13 @@ html{scroll-behavior:auto}
 
 <section class="admit" id="admission">
 <div class="wrap">
-<div><h2>Admission</h2><p>Want to join one of our institutions? Get in touch and we will guide you through the next steps.</p></div>
-<a class="btn" href="#contact">Ask about admission</a>
+<h2>Admission</h2>
+<p class="intro">Want to join one of our institutions? Admissions are open at the four below. Choose one to enquire.</p>
+<div class="atabs" role="tablist" aria-label="Institutions open for admission"><button type="button" role="tab" class="atab" id="at1" aria-selected="true" aria-controls="ap1">Sa’ada Da’wa College</button><button type="button" role="tab" class="atab" id="at2" aria-selected="false" aria-controls="ap2">Hifz Qur’an College</button><button type="button" role="tab" class="atab" id="at3" aria-selected="false" aria-controls="ap3">Vadee Hasan - Centre for Excellence</button><button type="button" role="tab" class="atab" id="at4" aria-selected="false" aria-controls="ap4">Madrasathu Ssa’da</button></div>
+<div class="apanel" role="tabpanel" id="ap1" aria-labelledby="at1"><span class="apill">Admissions open</span><h3>Sa’ada Da’wa College</h3><p>An institution dedicated to developing knowledgeable Islamic scholars and responsible preachers through comprehensive Islamic studies, spiritual development, and Da’wah training under the guidance and supervision of Usthad Abdul Azeez Musliyar, Kuruvambalam.</p><div class="sch"><figure class="sc"><img src="images/abdul-azeez-musliyar.jpg" alt="Usthad Abdul Azeez Musliyar, Kuruvambalam" loading="lazy"><figcaption>Usthad Abdul Azeez Musliyar<small>Kuruvambalam</small></figcaption></figure></div><div class="abtns"><a class="btn" href="https://wa.me/919745458598?text=I%20would%20like%20to%20enquire%20about%20taking%20admission%20on%20Sa%E2%80%99ada%20Da%E2%80%99wa%20College%2C%20get%20me%20more%20information%2C%20Thank%20you." rel="noopener">Enquire on WhatsApp</a><a class="btn ghost" href="tel:+919745458598">Call us</a></div></div>
+<div class="apanel" role="tabpanel" id="ap2" aria-labelledby="at2" hidden><span class="apill">Admissions open</span><h3>Hifz Qur’an College</h3><p>Dedicated to guiding students in memorizing, reciting, and understanding the Holy Qur’an with proper tajweed, discipline, and spiritual grounding.</p><div class="abtns"><a class="btn" href="https://wa.me/919745458598?text=I%20would%20like%20to%20enquire%20about%20taking%20admission%20on%20Hifz%20Qur%E2%80%99an%20College%2C%20get%20me%20more%20information%2C%20Thank%20you." rel="noopener">Enquire on WhatsApp</a><a class="btn ghost" href="tel:+919745458598">Call us</a></div></div>
+<div class="apanel" role="tabpanel" id="ap3" aria-labelledby="at3" hidden><span class="apill">Admissions open</span><h3>Vadee Hasan - Centre for Excellence</h3><p>Focused on academic excellence, structured learning, and holistic student development, preparing learners to achieve high standards of knowledge and leadership under the guidance and supervision of Usthad PSK Darimi Edayur and Usthad Unais Kamil Saqafi.</p><div class="sch"><figure class="sc"><img src="images/psk-darimi-edayur.jpg" alt="Usthad PSK Darimi Edayur" loading="lazy"><figcaption>Usthad PSK Darimi Edayur</figcaption></figure><figure class="sc sm"><img src="images/unais-kamil-saqafi.jpg" alt="Usthad Unais Kamil Saqafi" loading="lazy"><figcaption>Usthad Unais Kamil Saqafi</figcaption></figure></div><div class="abtns"><a class="btn" href="https://wa.me/919745458598?text=I%20would%20like%20to%20enquire%20about%20taking%20admission%20on%20Vadee%20Hasan%20-%20Centre%20for%20Excellence%2C%20get%20me%20more%20information%2C%20Thank%20you." rel="noopener">Enquire on WhatsApp</a><a class="btn ghost" href="tel:+919745458598">Call us</a></div></div>
+<div class="apanel" role="tabpanel" id="ap4" aria-labelledby="at4" hidden><span class="apill">Admissions open</span><h3>Madrasathu Ssa’da</h3><p>Dedicated to nurturing young minds through Islamic education, moral values, and character development, shaping a generation guided by knowledge, faith, and good conduct.</p><div class="abtns"><a class="btn" href="https://wa.me/919745458598?text=I%20would%20like%20to%20enquire%20about%20taking%20admission%20on%20Madrasathu%20Ssa%E2%80%99da%2C%20get%20me%20more%20information%2C%20Thank%20you." rel="noopener">Enquire on WhatsApp</a><a class="btn ghost" href="tel:+919745458598">Call us</a></div></div>
 </div>
 </section>
 
@@ -503,6 +532,12 @@ var s=o.dataset;
 mine.querySelector('.amt').innerHTML=(mine.getAttribute('data-pill')?'<span class="pill">'+mine.getAttribute('data-pill')+'</span>':'')+'<span class="v ltr-val">\u20B9'+s.a+'</span><span class="u">'+s.u+'</span>';
 st.textContent=s.s+' \u2014 '+s.l+': \u20B9'+s.a;
 sw.href='https://wa.me/919745458598?text='+encodeURIComponent(sb.getAttribute('data-wa')+s.s+' \u2014 '+s.l+' (\u20B9'+s.a+')')})});
+var at=document.querySelectorAll('.atab'),ap=document.querySelectorAll('.apanel');
+function sel(i,f){at.forEach(function(t,j){t.setAttribute('aria-selected',j===i?'true':'false');t.tabIndex=j===i?0:-1;ap[j].hidden=j!==i});if(f)at[i].focus()}
+at.forEach(function(t,i){t.addEventListener('click',function(){sel(i)});
+t.addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();
+var d=(e.key==='ArrowRight'?1:-1)*(d_rtl?-1:1);sel((i+d+at.length)%at.length,true)})});
+var d_rtl=document.documentElement.dir==='rtl';sel(0);
 })();
 </script>
 </body>
