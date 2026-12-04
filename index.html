@@ -60,7 +60,6 @@ html.scrolled .menu{border-color:var(--line)}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,14,22,.55),rgba(6,14,22,.25) 40%,rgba(6,14,22,.88))}
 .hero .wrap{position:relative;z-index:2}
 .hero h1{font-size:clamp(3.2rem,11vw,8.5rem);font-weight:300;line-height:1;max-width:11ch;margin-bottom:2rem;text-wrap:balance}
-.hero p{font-size:1.15rem;max-width:44ch;color:#e9eef2}
 .hero .btn{background:#fff;border-color:#fff;color:var(--navy)}
 .hero .btn:hover{background:transparent;color:#fff}
 
@@ -69,19 +68,20 @@ html.scrolled .menu{border-color:var(--line)}
 .lead{font-family:var(--disp);font-size:clamp(1.25rem,2.2vw,1.65rem);line-height:1.5;font-weight:300;margin:.4rem 0 0}
 
 .msgsec{background:var(--tint)}
-.msg{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:start}
-.msg+.msg{margin-top:clamp(3.5rem,8vw,6rem);padding-top:clamp(3.5rem,8vw,6rem);border-top:1px solid var(--line)}
-.msg:nth-child(even){grid-template-columns:1fr minmax(220px,300px)}
+.msg{display:grid;grid-template-columns:minmax(200px,270px) 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:start;background:var(--bg);border-radius:24px;padding:clamp(1.5rem,4vw,3rem);box-shadow:0 1px 0 var(--line)}
+.msg+.msg{margin-top:1.75rem}
+.msg:nth-child(even){grid-template-columns:1fr minmax(200px,270px)}
 .msg:nth-child(even) figure{order:2}
 .msg figure{margin:0}
 .portrait{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:999px 999px 6px 6px;background:var(--line)}
 .sig{font-weight:600;margin:1.1rem 0 0;line-height:1.4}.sig span{display:block;color:var(--muted);font-weight:400;font-size:.95rem}
-.msg h2{font-size:clamp(1.7rem,3.4vw,2.5rem)}
-.msg .first{font-family:var(--disp);font-size:clamp(1.3rem,2.2vw,1.7rem);line-height:1.45;font-weight:300;max-width:none}
+.msg h2{font-size:clamp(1.45rem,2.6vw,2rem)}
+.msg .body p:not(.first){font-size:.98rem}
+.msg .first{font-family:var(--disp);font-size:clamp(1.1rem,1.7vw,1.3rem);line-height:1.5;font-weight:300;max-width:none}
 .msg-more[hidden]{display:none}
 .msg-tab{background:none;border:0;border-bottom:1.5px solid var(--gold);padding:.2rem 0;color:var(--ink);font:500 1rem var(--body);cursor:pointer}
 
-.instwrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,6vw,5rem);align-items:start;margin-top:2.5rem}
+.instwrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:start;margin-top:2.5rem}
 .ilist{list-style:none;margin:0;padding:0}
 .ilist li{border-top:1px solid var(--line);padding:1.5rem 0 1.5rem 1.25rem;position:relative;cursor:pointer;transition:opacity .25s}
 .ilist li:last-child{border-bottom:1px solid var(--line)}
@@ -91,7 +91,7 @@ html.scrolled .menu{border-color:var(--line)}
 .ilist h3{font-size:clamp(1.35rem,2.4vw,1.8rem);margin-bottom:.4rem}
 .ilist p{margin:0;color:var(--muted);font-size:1rem}
 .ilist .thumb{display:none}
-.preview{position:sticky;top:calc(96px + env(safe-area-inset-top,0px));margin:0;aspect-ratio:4/5;border-radius:999px 999px 6px 6px;overflow:hidden;background:var(--navy)}
+.preview{position:sticky;top:calc(96px + env(safe-area-inset-top,0px));margin:0;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--navy)}
 .preview img{width:100%;height:100%;object-fit:cover;transition:opacity .25s}
 
 .admit{background:var(--navy);color:#fff}
@@ -124,7 +124,7 @@ html.scrolled .menu{border-color:var(--line)}
 
 .gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(150px,17vw);gap:.75rem;margin-top:2rem}
 .gal a{display:block;overflow:hidden;border-radius:8px}
-.gal a:first-child{grid-column:span 2;grid-row:span 2;border-radius:999px 999px 8px 8px}
+.gal a:first-child{grid-column:span 2;grid-row:span 2}
 .gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .gal a:hover img{transform:scale(1.04)}
 .galmore{margin-top:1.75rem}
@@ -208,7 +208,6 @@ html{scroll-behavior:auto}
 <video class="hvid" autoplay muted loop playsinline preload="metadata" poster="images/hero-2.jpg" aria-hidden="true"><source src="images/hero.mp4" type="video/mp4"></video>
 <div class="wrap">
 <h1>Success here and hereafter</h1>
-<p>A group of institutions in Malappuram, Kerala, built on knowledge, character and service.</p>
 <div class="btns"><a class="btn" href="#institutions">Explore our institutions</a></div>
 </div>
 </div>
