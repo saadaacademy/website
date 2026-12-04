@@ -83,16 +83,27 @@ html.scrolled .menu{border-color:var(--line)}
 
 .instwrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:start;margin-top:2.5rem}
 .ilist{list-style:none;margin:0;padding:0}
-.ilist li{border-top:1px solid var(--line);padding:1.5rem 0 1.5rem 1.25rem;position:relative;cursor:pointer;transition:opacity .25s}
+.ilist li{border-top:1px solid var(--line);padding:1.5rem 0 1.5rem 1.25rem;position:relative;cursor:pointer;transition:opacity .5s,transform .5s}
 .ilist li:last-child{border-bottom:1px solid var(--line)}
 .ilist li::before{content:"";position:absolute;left:0;top:1.6rem;bottom:1.6rem;width:3px;background:var(--gold);transform:scaleY(0);transition:transform .25s}
 .ilist li.on::before{transform:scaleY(1)}
 .ilist:hover li:not(.on){opacity:.55}
-.ilist h3{font-size:clamp(1.35rem,2.4vw,1.8rem);margin-bottom:.4rem}
-.ilist p{margin:0;color:var(--muted);font-size:1rem}
+.ilist h3{font-size:clamp(1.35rem,2.4vw,1.8rem);margin-bottom:.7rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:transform .35s}
+.ilist h3::after{content:"→";font:400 1.3rem var(--body);color:var(--gold);opacity:0;transform:translateX(-10px);transition:opacity .3s,transform .3s}
+.ilist li.on h3{transform:translateX(8px)}
+.ilist li.on h3::after{opacity:1;transform:none}
+.ilist p{margin:0;padding-top:.9rem;position:relative;color:var(--muted);font-size:1rem;transition:color .3s}
+.ilist p::before,.ilist p::after{content:"";position:absolute;top:0;left:0;width:100%;height:1px;background:var(--line)}
+.ilist p::after{height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .55s ease}
+.ilist li.on p{color:var(--ink)}
+.ilist li.on p::after{transform:scaleX(1)}
+.js .ilist li:not(.in){opacity:0;transform:translateY(18px)}
+
 .ilist .thumb{display:none}
 .preview{position:sticky;top:calc(96px + env(safe-area-inset-top,0px));margin:0;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--navy)}
-.preview img{width:100%;height:100%;object-fit:cover;transition:opacity .25s}
+.preview .pi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:translateX(28px) scale(1.08);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.preview .pi.show{opacity:1;transform:none}
+.preview figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.5rem 1.25rem 1.1rem;color:#fff;font:400 1.2rem var(--disp);background:linear-gradient(0deg,rgba(6,14,22,.78),transparent)}
 
 .admit{background:var(--navy);color:#fff}
 .admit .wrap{display:flex;flex-wrap:wrap;gap:2rem;align-items:center;justify-content:space-between}
@@ -263,7 +274,7 @@ html{scroll-behavior:auto}
 <li tabindex="0"><img class="thumb" src="images/mmrc.jpg" alt="Books on a study table in front of library shelves at Mammad Musliyar Research Centre" style="object-position:center 45%" loading="lazy"><h3>Mammad Musliyar Research Centre (MMRC)</h3><p>A hub for scholarly study, archival research, and intellectual inquiry, preserving heritage and advancing thoughtful research in Islamic and social disciplines.</p></li>
 <li tabindex="0"><img class="thumb" src="images/santhwanam-care.jpg" alt="Hands held gently in compassionate care at Santhwanam Care Centre" style="object-position:center 40%" loading="lazy"><h3>Santhwanam Care Centre</h3><p>A compassionate care and support initiative offering comfort, relief, and attentive assistance to individuals and families facing illness, hardship, or vulnerability.</p></li>
 </ul>
-<figure class="preview" aria-hidden="true"><img id="pimg" src="images/masjidu-ssaada.jpg" alt="" style="object-position:center 45%"></figure>
+<figure class="preview" aria-hidden="true"><img id="pimg" class="pi show" src="images/masjidu-ssaada.jpg" alt="" style="object-position:center 45%"><img id="pimg2" class="pi" src="" alt=""><figcaption id="pcap"></figcaption></figure>
 </div>
 </div>
 </section>
@@ -408,12 +419,31 @@ t.textContent=o?t.getAttribute('data-less'):t.getAttribute('data-more')})});
 var lis=document.querySelectorAll('.ilist li'),pi=document.getElementById('pimg');
 function pick(li){var im=li.querySelector('.thumb');if(!im||li.classList.contains('on'))return;
 lis.forEach(function(x){x.classList.remove('on')});li.classList.add('on');
-pi.style.opacity=0;setTimeout(function(){pi.src=im.getAttribute('src');pi.style.objectPosition=im.style.objectPosition||'center';pi.style.opacity=1},180)}
+nxt.src=im.getAttribute('src');nxt.style.objectPosition=im.style.objectPosition||'center';
+var a=nxt,b=cur;cur=a;nxt=b;
+requestAnimationFrame(function(){a.classList.add('show');b.classList.remove('show')});
+pc.textContent=li.querySelector('h3').textContent}
+var pi2=document.getElementById('pimg2'),pc=document.getElementById('pcap'),cur=pi,nxt=pi2;
+lis.forEach(function(li){var m=li.querySelector('.thumb');if(m){var q=new Image();q.src=m.getAttribute('src')}});
+pc.textContent=lis[0].querySelector('h3').textContent;
 lis.forEach(function(li){['mouseenter','focus','click'].forEach(function(ev){li.addEventListener(ev,function(){pick(li)})})});
 document.querySelectorAll('.cp').forEach(function(c){c.addEventListener('click',function(){
 var v=c.getAttribute('data-c'),done=function(){c.textContent='Copied';setTimeout(function(){c.textContent='Copy'},1800)};
 try{navigator.clipboard.writeText(v).then(done,function(){})}catch(e){}})});
 var v=document.querySelector('.hvid');if(v){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})}
+var lst=document.querySelector('.ilist'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+d.classList.add('js');
+if('IntersectionObserver' in window&&!rm){
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){lis.forEach(function(li,i){li.style.transitionDelay=(i*70)+'ms';li.classList.add('in')});setTimeout(function(){lis.forEach(function(li){li.style.transitionDelay=''})},1200);io.disconnect()}})},{threshold:.1});io.observe(lst)}
+else{lis.forEach(function(li){li.classList.add('in')})}
+if(!rm&&matchMedia('(min-width:861px)').matches&&'IntersectionObserver' in window){
+var t=null,vis=false;
+var stop=function(){if(t){clearInterval(t);t=null}};
+var go=function(){stop();t=setInterval(function(){var c=0;lis.forEach(function(x,i){if(x.classList.contains('on'))c=i});pick(lis[(c+1)%lis.length])},4500)};
+new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis){go()}else{stop()}},{threshold:.3}).observe(lst);
+lst.addEventListener('mouseenter',stop);lst.addEventListener('focusin',stop);
+lst.addEventListener('mouseleave',function(){if(vis)go()});lst.addEventListener('focusout',function(){if(vis)go()});
+}
 })();
 </script>
 </body>
