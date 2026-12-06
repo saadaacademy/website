@@ -58,7 +58,6 @@ html.scrolled .menu{border-color:var(--line)}
 .dd-menu a[aria-current="page"]{font-weight:600}
 .phead{position:relative;color:#fff;padding:calc(130px + env(safe-area-inset-top,0px)) 0 clamp(3rem,7vw,5rem);overflow:hidden;background:#061829}
 .phead::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 10%,rgba(201,162,75,.22),transparent 45%),linear-gradient(135deg,#061829,#0a3358)}
-.phead::after{content:"";position:absolute;right:max(2rem,8vw);bottom:0;width:min(300px,28vw);aspect-ratio:3/4;border:2px solid rgba(201,162,75,.55);border-bottom:0;border-radius:999px 999px 0 0}
 .phead .wrap{position:relative;z-index:1}
 .crumb{font-size:.95rem;color:#b9cad8;margin:0 0 1.25rem}
 .crumb a{text-decoration:none;border-bottom:1px solid var(--gold)}
@@ -104,7 +103,7 @@ nav ul{flex-direction:column;align-items:flex-start;gap:.6rem}
 .dd-menu a:hover{background:rgba(255,255,255,.12)}
 .chap{grid-template-columns:1fr}
 .chap h2{position:static}
-.phead::after{display:none}
+.pframe{position:relative;right:auto;bottom:auto;margin:2.25rem auto 0;width:min(230px,62vw)}
 .mline{grid-template-columns:1fr;border-top:0;border-left:1px solid var(--line)}
 .mi{padding:0 0 1.5rem 1.25rem}
 .mi::before{top:.45rem;left:-5px}
@@ -120,7 +119,13 @@ footer .facts{grid-template-columns:1fr 1fr}
 .pcard strong{display:block;font:600 clamp(1.4rem,2.6vw,2rem)/1.45 var(--body)}
 .pcard span{display:block;color:var(--muted);margin-top:.6rem;font-size:1.05rem;line-height:1.7}
 .nrow{display:flex;flex-direction:column;gap:1.25rem}
+.phead{min-height:clamp(420px,52vw,560px)}
+.phead h1{font-size:clamp(2.8rem,8.5vw,6rem)}
+.pframe{position:absolute;z-index:1;right:max(2rem,8vw);bottom:3.5rem;width:min(260px,22vw);aspect-ratio:3/4;margin:0;overflow:hidden;border:2px solid var(--gold);border-radius:999px 999px 0 0;background:#0a3358;box-shadow:0 0 0 7px rgba(201,162,75,.16)}
+.pframe img{width:100%;height:100%;object-fit:cover;object-position:top}
+.pframe figcaption{position:absolute;left:0;right:0;bottom:0;padding:3rem .75rem .9rem;text-align:center;color:#fff;font:600 1rem/1.45 var(--body);background:linear-gradient(0deg,rgba(6,14,22,.9),transparent)}
 @media (max-width:860px){.mline.four{grid-template-columns:1fr}.pcard{grid-template-columns:1fr}.pband{margin-top:-2rem}}
+@media (max-width:860px){.phead{min-height:0}.pframe{position:relative;right:auto;bottom:auto;margin:2.25rem auto 0;width:min(230px,62vw)}}
 </style>
 </head>
 <body>
@@ -153,6 +158,7 @@ footer .facts{grid-template-columns:1fr 1fr}
 <h1>Mammad Musliyar</h1>
 <p class="sub">ശൈഖുനാ മമ്മദ് മുസ്ലിയാർ; മേൽമുറി ദേശത്തിന്റെ സൗഭാഗ്യം</p>
 </div>
+<figure class="pframe"><img src="images/mammad-musliyar-portrait.jpg" alt="Portrait of Shaykhuna Mammad Musliyar"><figcaption>ശൈഖുനാ മമ്മദ് മുസ്ലിയാർ</figcaption></figure>
 </div>
 
 <div class="pband"><div class="wrap">
@@ -177,7 +183,7 @@ footer .facts{grid-template-columns:1fr 1fr}
 <h2>അനുഗ്രഹീത സാന്നിധ്യവും ബാല്യകാല വിജ്ഞാനയാത്രയും</h2>
 <div>
 <p>അല്ലാഹുവിന്റെ ഇഷ്ടദാസരുടെ സാന്നിധ്യം വലിയൊരു അനുഗ്രഹമാണ്. സ്രഷ്ടാവായ അല്ലാഹുവിനുവേണ്ടി സ്വന്തത്തെ മറന്ന് ശരീരേഛകളോട് സമരം ചെയ്ത് സാമീപ്യം കരസ്ഥമാക്കിയവർക്ക് അവൻ നൽകുന്ന ആദരവാണത്.</p>
-<p>ഈ ഗണത്തിൽ നമ്മുടെ വെങ്ങാട് ദേശത്തിന് അല്ലാഹു കനി‍​ഞ്ഞരുളിയ ദാനമാണ് മഹാനായ ശൈഖുനാ മുഹമ്മദ് മുസ്ലിയാർ എന്ന നമ്മുടെ മോല്ല്യേരുപ്പാപ്പ. ആഴമേറിയ അറിവും അറിവനുസരിച്ചുള്ള വിശുദ്ധ ജീവിതവും ആത്മസംസ്കരണവുമെല്ലാം ഒത്തുചേർന്ന ഉന്നത ശീർഷനായിരുന്നു മഹാനർ. ചിലരുടെ ജീവിതം ​ആയിരം ഉപദേശങ്ങളെക്കാൾ ഫലം ചെയ്യുമെന്ന് മഹാന്മാർ പറഞ്ഞതിന്റെ പകർപ്പായിരുന്നു അവിടുത്തെ കാലം. നിറഞ്ഞ വിനയം സ്ഫുരിക്കുന്ന ഒച്ചപ്പാടുകളില്ലാത്ത ജീവിതം കണ്ട് സൽവഴി പ്രാപിച്ചവർ ഏറെയാണ്.</p>
+<p>ഈ ഗണത്തിൽ നമ്മുടെ വെങ്ങാട് ദേശത്തിന് അല്ലാഹു കനിഞ്ഞരുളിയ ദാനമാണ് മഹാനായ ശൈഖുനാ മുഹമ്മദ് മുസ്ലിയാർ എന്ന നമ്മുടെ മോല്ല്യേരുപ്പാപ്പ. ആഴമേറിയ അറിവും അറിവനുസരിച്ചുള്ള വിശുദ്ധ ജീവിതവും ആത്മസംസ്കരണവുമെല്ലാം ഒത്തുചേർന്ന ഉന്നത ശീർഷനായിരുന്നു മഹാനർ. ചിലരുടെ ജീവിതം ആയിരം ഉപദേശങ്ങളെക്കാൾ ഫലം ചെയ്യുമെന്ന് മഹാന്മാർ പറഞ്ഞതിന്റെ പകർപ്പായിരുന്നു അവിടുത്തെ കാലം. നിറഞ്ഞ വിനയം സ്ഫുരിക്കുന്ന ഒച്ചപ്പാടുകളില്ലാത്ത ജീവിതം കണ്ട് സൽവഴി പ്രാപിച്ചവർ ഏറെയാണ്.</p>
 <p>നല്ലൊരു കർഷക കുടുംബത്തിൽ ജനിച്ച ശൈഖുനാക്ക്, ഒരു ദിവസം ആടുമേച്ചുകൊണ്ടിരിക്കുന്നതിനിടയിലാണ് ഒരു ഉൾവിളിയെന്നോണം ഖുർആൻ പഠിക്കാനുള്ള ആഗ്രഹം പൂവിടുന്നത്. ആഗ്രഹ സഫലീകരണത്തിനായി തന്റെ പതിനാലാമത്തെ വയസ്സിൽ ആരുമറിയാതെ വീടുവിട്ടിറങ്ങി. പിതാവ് കുഞ്ഞിയുമ്മുക്കയും കുടുംബവും മകനെ അന്വേഷിച്ച് ഇറങ്ങി. ഒടുവിൽ ചരിത്രപ്രസിദ്ധമായ പൊന്നാനി വലിയ പള്ളിയിലാണ് മഹാനവർകളെ കണ്ടെത്തിയത്. ഖുർആൻ പഠനത്തിനുള്ള തന്റെ മകന്റെ അമിതാവേശം പിതാവിനെ അഭിമാനപുളകിതനാക്കി. മകന്റെ അഭിലാഷം നിറവേറ്റാൻ ആ പിതാവ് സമ്മതവും നൽകി. ഖുർആൻ പഠനത്തിൽ ആരംഭിച്ച ഈ വിജ്ഞാനയാത്ര ഇരുപത് വർഷം നീണ്ടുനിന്നു. പണ്ഡിത കേസരികളും സൂഫിവര്യന്മാരുമായ പൊന്നാനി ഉളമാക്കളുടെ കീഴിൽ വിവിധ വിജ്ഞാന ശാഖകളിൽ മികച്ച നൈപുണ്യം നേടി. വലിയ സൂഫിഗുരുവായിരുന്ന പയ്യനാട് മമ്മദ് മുസ്ലിയാർ ആയിരുന്നു നമ്മുടെ ശൈഖുനയുടെ പ്രധാന ഉസ്താദ്.</p>
 </div>
 </article>
@@ -186,7 +192,7 @@ footer .facts{grid-template-columns:1fr 1fr}
 <h2>അറിവിന്റെ ആഴവും മാതൃകാപരമായ ജീവിതക്രമവും</h2>
 <div>
 <p>രണ്ടു പതിറ്റാണ്ട് നീണ്ടുനിന്ന പഠന കാലത്ത് വിവിധ വിജ്ഞാന ശാഖകളിൽ സമുദ്ര സമാന വിജ്ഞാനം നേടാൻ മഹാനവർകൾക്ക് സാധിച്ചു. സമകാലികരായ വലിയ പല പണ്ഡിതന്മാരും കിതാബുകൾ സംബന്ധമായ പല ചർച്ചകൾക്കും തീർപ്പുകൾക്കും വേണ്ടി മഹാനരെത്തേടി നമ്മുടെ നാട്ടിൽ വരുന്നത് പതിവായിരുന്നു. ഓതി പഠിച്ച കാലം മുതൽ വഫാത്ത് വരെയും കിതാബുകളിലെ പല വലിയ ഉദാഹരണങ്ങളും വ്യാഖ്യാനങ്ങളുമെല്ലാം മഹാനവർകൾക്ക് ഹൃദ്യസ്ഥമായിരുന്നു.</p>
-<p>പഠിച്ചെടുത്ത അറിവുകൾ ജീവിത പാതയിൽ കൊണ്ടുനടക്കുക എന്നതാണല്ലോ അല്ലാഹു പൊരുത്തപ്പെടുന്ന പണ്ഡിതരുടെ ഏറ്റവും വലിയ ലക്ഷണം. അത്തരത്തിൽ തന്റെ ജീവിതം ക്രമപ്പെടുത്താൻ മഹാനവർകൾ കണിശത പുലർത്തി. പ്രത്യേകിച്ച് അഞ്ച് വഖ്ത് നിസ്കാരവും  മുറ പോലെ ജമാഅത്തായി നിസ്കരിക്കുകയും നിസ്കരിക്കണമെന്ന് മറ്റുള്ളവരെ ഉപദേശിക്കുകയും കൽപ്പിക്കുകയും ചെയ്യുമായിരുന്നു.</p>
+<p>പഠിച്ചെടുത്ത അറിവുകൾ ജീവിത പാതയിൽ കൊണ്ടുനടക്കുക എന്നതാണല്ലോ അല്ലാഹു പൊരുത്തപ്പെടുന്ന പണ്ഡിതരുടെ ഏറ്റവും വലിയ ലക്ഷണം. അത്തരത്തിൽ തന്റെ ജീവിതം ക്രമപ്പെടുത്താൻ മഹാനവർകൾ കണിശത പുലർത്തി. പ്രത്യേകിച്ച് അഞ്ച് വഖ്ത് നിസ്കാരവും മുറ പോലെ ജമാഅത്തായി നിസ്കരിക്കുകയും നിസ്കരിക്കണമെന്ന് മറ്റുള്ളവരെ ഉപദേശിക്കുകയും കൽപ്പിക്കുകയും ചെയ്യുമായിരുന്നു.</p>
 </div>
 </article>
 
