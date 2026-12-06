@@ -6,6 +6,16 @@
 <title>Sa’ada Academy | Moulding Generations </title>
 <meta name="description" content="Sa’ada Academy is a group of institutions in Malappuram, Kerala, shaping a morally responsible generation and supporting the poor and needy through higher education.">
 <link rel="icon" href="images/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sa’ada Academy">
+<meta property="og:title" content="Sa’ada Academy | Moulding Generations">
+<meta property="og:description" content="Sa’ada Academy is a group of institutions in Malappuram, Kerala, shaping a morally responsible generation and supporting the poor and needy through higher education.">
+<meta property="og:url" content="https://YOUR-SITE-URL/">
+<meta property="og:image" content="https://YOUR-SITE-URL/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@400;500;600&family=Noto+Sans+Malayalam:wght@400;600&display=swap">
@@ -226,6 +236,21 @@ footer img{height:46px;width:auto}
 footer p{margin:0;font-size:.95rem}
 .flinks{display:flex;gap:1.25rem}.flinks a{color:#cfdbe5}
 
+.scard{position:relative;overflow:hidden}
+.scard::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--ac)}
+.shead{display:flex;align-items:center;gap:.9rem}
+.sico{flex:0 0 auto;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--acs);color:var(--ac)}
+.sico svg{width:24px;height:24px}
+.s-thakaful{--ac:#e0b64e;--acs:rgba(224,182,78,.2);--acb:rgba(224,182,78,.08)}
+.s-food{--ac:#3ccf83;--acs:rgba(60,207,131,.2);--acb:rgba(60,207,131,.08)}
+.s-care{--ac:#5ab4f0;--acs:rgba(90,180,240,.2);--acb:rgba(90,180,240,.08)}
+.give-band .scard.s-thakaful,.give-band .scard.s-food,.give-band .scard.s-care{background:var(--acb);border-color:var(--acs)}
+.give-band .scard .opt:hover{border-color:var(--ac)}
+.give-band .scard .opt[aria-checked="true"]{background:var(--ac);border-color:var(--ac);color:#06131d}
+.give-band .scard .amt{border-top-color:var(--acs)}
+.give-band .scard .amt .v{color:var(--ac)}
+.give-band .scard .pill{background:var(--ac);color:#06131d}
+.give-band .sbar{border-inline-start:4px solid var(--ac,rgba(255,255,255,.2))}
 @media (max-width:860px){
 .menu{display:block}
 .ghead{grid-template-columns:1fr}
@@ -276,6 +301,7 @@ html{scroll-behavior:auto}
 <li><a href="#contact">Contact</a></li>
 <li><a class="give" href="#give">Give</a></li>
 <li><a class="lang" href="ar.html" lang="ar">العربية</a></li>
+<li><a class="lang" href="ml.html" lang="ml">മലയാളം</a></li>
 </ul>
 </nav>
 </div>
@@ -372,9 +398,9 @@ html{scroll-behavior:auto}
 </div>
 <p class="intro">Choose a scheme to see the amount, then use the details below to give.</p>
 <div class="sgrid">
-<div class="scard" data-pill="For one student"><h3>Sa’ada Thakaful</h3><p>Covers all expenses of one student: food, housing, education, health and more.</p><div class="opts" role="radiogroup" aria-label="Sa’ada Thakaful"><button type="button" class="opt" role="radio" aria-checked="false" data-s="Sa’ada Thakaful" data-l="Full sponsorship, one year" data-a="25,000" data-u="for one student, for one year">Full sponsorship, one year</button><button type="button" class="opt" role="radio" aria-checked="false" data-s="Sa’ada Thakaful" data-l="Half sponsorship, one year" data-a="12,500" data-u="for one student, for one year">Half sponsorship, one year</button><button type="button" class="opt" role="radio" aria-checked="false" data-s="Sa’ada Thakaful" data-l="One month" data-a="2,100" data-u="for one student, for one month">One month</button></div><div class="amt" data-h="Choose an option to see the amount" aria-live="polite"><span class="h">Choose an option to see the amount</span></div></div>
-<div class="scard"><h3>Food for Sa’ada Da’wa students</h3><p>Provide meals for Sa’ada Academy Da’wa Students</p><div class="opts" role="radiogroup" aria-label="Food for Sa’ada Da’wa students"><button type="button" class="opt" role="radio" aria-checked="false" data-s="Food for Sa’ada Da’wa students" data-l="Breakfast" data-a="2,500" data-u="breakfast for all students">Breakfast</button><button type="button" class="opt" role="radio" aria-checked="false" data-s="Food for Sa’ada Da’wa students" data-l="Lunch" data-a="4,500" data-u="lunch for all students">Lunch</button><button type="button" class="opt" role="radio" aria-checked="false" data-s="Food for Sa’ada Da’wa students" data-l="Evening snacks and tea" data-a="1,000" data-u="evening snacks and tea">Evening snacks and tea</button></div><div class="amt" data-h="Choose an option to see the amount" aria-live="polite"><span class="h">Choose an option to see the amount</span></div></div>
-<div class="scard"><h3>Orphan and Widows Care</h3><p>Care for orphans and widows.</p><div class="opts" role="radiogroup" aria-label="Orphan and Widows Care"><button type="button" class="opt" role="radio" aria-checked="false" data-s="Orphan and Widows Care" data-l="Support one member" data-a="1,000" data-u="for each member">Support one member</button></div><div class="amt" data-h="Choose an option to see the amount" aria-live="polite"><span class="h">Choose an option to see the amount</span></div></div>
+<div class="scard s-thakaful" data-pill="For one student"><div class="shead"><span class="sico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg></span><h3>Sa’ada Thakaful</h3></div><p>Covers all expenses of one student: food, housing, education, health and more.</p><div class="opts" role="radiogroup" aria-label="Sa’ada Thakaful"><button type="button" class="opt" role="radio" aria-checked="false" data-s="Sa’ada Thakaful" data-l="Full sponsorship, one year" data-a="25,000" data-u="for one student, for one year">Full sponsorship, one year</button><button type="button" class="opt" role="radio" aria-checked="false" data-s="Sa’ada Thakaful" data-l="Half sponsorship, one year" data-a="12,500" data-u="for one student, for one year">Half sponsorship, one year</button><button type="button" class="opt" role="radio" aria-checked="false" data-s="Sa’ada Thakaful" data-l="One month" data-a="2,100" data-u="for one student, for one month">One month</button></div><div class="amt" data-h="Choose an option to see the amount" aria-live="polite"><span class="h">Choose an option to see the amount</span></div></div>
+<div class="scard s-food"><div class="shead"><span class="sico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v7a2 2 0 0 0 4 0V3"/><path d="M7 3v18"/><path d="M17 21V3c-2.5 1.5-3.5 4-3.5 7 0 2 1 3 3.5 3"/></svg></span><h3>Food for Sa’ada Da’wa students</h3></div><p>Provide meals for Sa’ada Academy Da’wa Students</p><div class="opts" role="radiogroup" aria-label="Food for Sa’ada Da’wa students"><button type="button" class="opt" role="radio" aria-checked="false" data-s="Food for Sa’ada Da’wa students" data-l="Breakfast" data-a="2,500" data-u="breakfast for all students">Breakfast</button><button type="button" class="opt" role="radio" aria-checked="false" data-s="Food for Sa’ada Da’wa students" data-l="Lunch" data-a="4,500" data-u="lunch for all students">Lunch</button><button type="button" class="opt" role="radio" aria-checked="false" data-s="Food for Sa’ada Da’wa students" data-l="Evening snacks and tea" data-a="1,000" data-u="evening snacks and tea">Evening snacks and tea</button></div><div class="amt" data-h="Choose an option to see the amount" aria-live="polite"><span class="h">Choose an option to see the amount</span></div></div>
+<div class="scard s-care"><div class="shead"><span class="sico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 5 6.4 5c2 0 3.5 1 5.6 3 2.1-2 3.6-3 5.6-3 3.4 0 5.5 3.3 4 6.7C19.500 16.400 12 21 12 21z"/></svg></span><h3>Orphan and Widows Care</h3></div><p>Care for orphans and widows.</p><div class="opts" role="radiogroup" aria-label="Orphan and Widows Care"><button type="button" class="opt" role="radio" aria-checked="false" data-s="Orphan and Widows Care" data-l="Support one member" data-a="1,000" data-u="for each member">Support one member</button></div><div class="amt" data-h="Choose an option to see the amount" aria-live="polite"><span class="h">Choose an option to see the amount</span></div></div>
 </div>
 <div class="sbar" data-wa="I would like to support "><div><span class="slabel">Your selection (applies to every scheme)</span><p id="stxt" aria-live="polite">No scheme selected yet.</p></div><div class="sbtns"><a class="btn" href="#give-details">Give using the details below</a><a class="btn ghost" id="swa" href="https://wa.me/919745458598" rel="noopener">Tell us on WhatsApp</a></div></div>
 <div class="gdetails" id="give-details">
@@ -532,7 +558,7 @@ os.forEach(function(o){o.addEventListener('click',function(){
 var mine=o.closest('.scard');
 os.forEach(function(x){x.setAttribute('aria-checked','false');var c=x.closest('.scard');if(c!==mine){var a=c.querySelector('.amt');a.innerHTML='<span class="h">'+a.getAttribute('data-h')+'</span>'}});
 o.setAttribute('aria-checked','true');
-var s=o.dataset;
+var s=o.dataset;sb.style.setProperty('--ac',getComputedStyle(mine).getPropertyValue('--ac').trim());
 mine.querySelector('.amt').innerHTML=(mine.getAttribute('data-pill')?'<span class="pill">'+mine.getAttribute('data-pill')+'</span>':'')+'<span class="v ltr-val">\u20B9'+s.a+'</span><span class="u">'+s.u+'</span>';
 st.textContent=s.s+' \u2014 '+s.l+': \u20B9'+s.a;
 sw.href='https://wa.me/919745458598?text='+encodeURIComponent(sb.getAttribute('data-wa')+s.s+' \u2014 '+s.l+' (\u20B9'+s.a+')')})});
