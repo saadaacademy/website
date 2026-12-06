@@ -298,6 +298,12 @@ nav a.lang{font-family:"Inter",sans-serif}
 .aphoto{margin:0;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.1)}
 .aphoto img{width:100%;height:100%;object-fit:cover}
 @media (max-width:860px){.admit .apanel:not([hidden]){grid-template-columns:1fr}.aphoto{order:-1}}
+.dd-btn.lang{border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:.25rem .85rem;font-size:.9rem;align-items:center;gap:.4rem}
+html.scrolled .dd-btn.lang{border-color:var(--line)}
+.dd-btn.lang:hover,.dd.open .dd-btn.lang{border-color:var(--gold)}
+.lang-dd .dd-menu{left:auto;right:0;transform:none;min-width:170px}
+.lang-dd .dd-menu a[aria-current="true"]{font-weight:600;background:var(--tint)}
+.lang-dd .dd-menu{left:0;right:auto}
 </style>
 </head>
 <body>
@@ -317,8 +323,10 @@ nav a.lang{font-family:"Inter",sans-serif}
 <li><a href="#admission">القبول</a></li>
 <li><a href="#contact">تواصل معنا</a></li>
 <li><a class="give" href="#give">ساهم معنا</a></li>
-<li><a class="lang" href="index.html" lang="en">English</a></li>
-<li><a class="lang" href="ml.html" lang="ml">മലയാളം</a></li>
+<li class="dd lang-dd">
+<button type="button" class="dd-btn lang" aria-expanded="false" aria-controls="lang-dd-menu" aria-label="اللغة"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span>العربية</span> <span aria-hidden="true">▾</span></button>
+<div class="dd-menu" id="lang-dd-menu"><a href="index.html" lang="en">English</a><a href="ar.html" lang="ar" aria-current="true">العربية</a><a href="ml.html" lang="ml">മലയാളം</a></div>
+</li>
 </ul>
 </nav>
 </div>
@@ -533,9 +541,10 @@ nav a.lang{font-family:"Inter",sans-serif}
 var d=document.documentElement,b=document.querySelector('.menu'),n=document.getElementById('nav');
 b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
 n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('open');b.setAttribute('aria-expanded','false')}});
-var dd=document.querySelector('.dd'),db=document.querySelector('.dd-btn');
-db.addEventListener('click',function(e){e.stopPropagation();var o=dd.classList.toggle('open');db.setAttribute('aria-expanded',o)});
-document.addEventListener('click',function(e){if(!dd.contains(e.target)){dd.classList.remove('open');db.setAttribute('aria-expanded','false')}});
+var dds=document.querySelectorAll('.dd');
+dds.forEach(function(dd){var db=dd.querySelector('.dd-btn');
+db.addEventListener('click',function(e){e.stopPropagation();dds.forEach(function(x){if(x!==dd){x.classList.remove('open');x.querySelector('.dd-btn').setAttribute('aria-expanded','false')}});var o=dd.classList.toggle('open');db.setAttribute('aria-expanded',o)})});
+document.addEventListener('click',function(e){dds.forEach(function(dd){if(!dd.contains(e.target)){dd.classList.remove('open');dd.querySelector('.dd-btn').setAttribute('aria-expanded','false')}})});
 var s=function(){d.classList.toggle('scrolled',window.scrollY>40)};
 window.addEventListener('scroll',s,{passive:true});s();
 document.querySelectorAll('.msg-tab').forEach(function(t){t.addEventListener('click',function(){
